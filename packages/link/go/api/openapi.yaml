@@ -340,6 +340,35 @@ paths:
         schema:
           type: string
         style: simple
+      - description: URL https a la que se avisa el resultado de la ejecución cuando
+          termina
+        explode: false
+        in: header
+        name: urlCallback
+        required: false
+        schema:
+          type: string
+        style: simple
+      - description: Viaja tal cual en la cabecera x-api-key del aviso a urlCallback
+        explode: false
+        in: header
+        name: xApiKeyCallback
+        required: false
+        schema:
+          type: string
+        style: simple
+      - description: "De 32 a 256 caracteres. Con él, el aviso a urlCallback llega\
+          \ firmado en X-Kiban-Signature como sha256= seguido del HMAC-SHA256 en hexadecimal\
+          \ de X-Kiban-Timestamp, un punto y el cuerpo tal como llegó, con este secreto\
+          \ como llave. Descarta los avisos cuyo X-Kiban-Timestamp tenga más de 5\
+          \ minutos. Sin secreto, el aviso llega sin firma"
+        explode: false
+        in: header
+        name: secretCallback
+        required: false
+        schema:
+          type: string
+        style: simple
       requestBody:
         content:
           application/json:
@@ -1027,15 +1056,26 @@ components:
     controller_test_case_model.TestCaseOutputMany:
       example:
         createdAt: createdAt
+        default: true
+        httpCode: 0
         id: id
         modifiedAt: modifiedAt
         name: name
         origin: origin
         service: service
+        status: status
         subService: subService
       properties:
         createdAt:
           type: string
+        default:
+          description: Default marca el caso que sandbox responde cuando no se indica
+            testCaseId.
+          type: boolean
+        httpCode:
+          description: "HttpCode es el código HTTP con el que sandbox responde este\
+            \ caso (200: la consulta sale bien)."
+          type: integer
         id:
           type: string
         modifiedAt:
@@ -1045,6 +1085,10 @@ components:
         origin:
           type: string
         service:
+          type: string
+        status:
+          description: Status es el status de la respuesta de sandbox con este caso;
+            vacío equivale a SUCCESS.
           type: string
         subService:
           type: string

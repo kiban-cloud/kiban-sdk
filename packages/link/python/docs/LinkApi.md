@@ -12,7 +12,7 @@ Method | HTTP request | Description
 
 
 # **execute_service**
-> ControllerMicroserviceModelMicroserviceDetailDto execute_service(service, subservice, body, sandbox=sandbox, test_case=test_case, test_case_id=test_case_id, origin=origin)
+> ControllerMicroserviceModelMicroserviceDetailDto execute_service(service, subservice, body, sandbox=sandbox, test_case=test_case, test_case_id=test_case_id, origin=origin, url_callback=url_callback, x_api_key_callback=x_api_key_callback, secret_callback=secret_callback)
 
 Ejecutar un servicio de link
 
@@ -56,10 +56,13 @@ with kiban.link.ApiClient(configuration) as api_client:
     test_case = 'test_case_example' # str | Sandbox: nombre del test case que debe responder (optional)
     test_case_id = 'test_case_id_example' # str | Sandbox: id del test case que debe responder (optional)
     origin = 'origin_example' # str | Identificador libre del origen de la petición (optional)
+    url_callback = 'url_callback_example' # str | URL https a la que se avisa el resultado de la ejecución cuando termina (optional)
+    x_api_key_callback = 'x_api_key_callback_example' # str | Viaja tal cual en la cabecera x-api-key del aviso a urlCallback (optional)
+    secret_callback = 'secret_callback_example' # str | De 32 a 256 caracteres. Con él, el aviso a urlCallback llega firmado en X-Kiban-Signature como sha256= seguido del HMAC-SHA256 en hexadecimal de X-Kiban-Timestamp, un punto y el cuerpo tal como llegó, con este secreto como llave. Descarta los avisos cuyo X-Kiban-Timestamp tenga más de 5 minutos. Sin secreto, el aviso llega sin firma (optional)
 
     try:
         # Ejecutar un servicio de link
-        api_response = api_instance.execute_service(service, subservice, body, sandbox=sandbox, test_case=test_case, test_case_id=test_case_id, origin=origin)
+        api_response = api_instance.execute_service(service, subservice, body, sandbox=sandbox, test_case=test_case, test_case_id=test_case_id, origin=origin, url_callback=url_callback, x_api_key_callback=x_api_key_callback, secret_callback=secret_callback)
         print("The response of LinkApi->execute_service:\n")
         pprint(api_response)
     except Exception as e:
@@ -80,6 +83,9 @@ Name | Type | Description  | Notes
  **test_case** | **str**| Sandbox: nombre del test case que debe responder | [optional] 
  **test_case_id** | **str**| Sandbox: id del test case que debe responder | [optional] 
  **origin** | **str**| Identificador libre del origen de la petición | [optional] 
+ **url_callback** | **str**| URL https a la que se avisa el resultado de la ejecución cuando termina | [optional] 
+ **x_api_key_callback** | **str**| Viaja tal cual en la cabecera x-api-key del aviso a urlCallback | [optional] 
+ **secret_callback** | **str**| De 32 a 256 caracteres. Con él, el aviso a urlCallback llega firmado en X-Kiban-Signature como sha256&#x3D; seguido del HMAC-SHA256 en hexadecimal de X-Kiban-Timestamp, un punto y el cuerpo tal como llegó, con este secreto como llave. Descarta los avisos cuyo X-Kiban-Timestamp tenga más de 5 minutos. Sin secreto, el aviso llega sin firma | [optional] 
 
 ### Return type
 

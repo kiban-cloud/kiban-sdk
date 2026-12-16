@@ -51,6 +51,9 @@ class LinkApi:
         test_case: Annotated[Optional[StrictStr], Field(description="Sandbox: nombre del test case que debe responder")] = None,
         test_case_id: Annotated[Optional[StrictStr], Field(description="Sandbox: id del test case que debe responder")] = None,
         origin: Annotated[Optional[StrictStr], Field(description="Identificador libre del origen de la petición")] = None,
+        url_callback: Annotated[Optional[StrictStr], Field(description="URL https a la que se avisa el resultado de la ejecución cuando termina")] = None,
+        x_api_key_callback: Annotated[Optional[StrictStr], Field(description="Viaja tal cual en la cabecera x-api-key del aviso a urlCallback")] = None,
+        secret_callback: Annotated[Optional[StrictStr], Field(description="De 32 a 256 caracteres. Con él, el aviso a urlCallback llega firmado en X-Kiban-Signature como sha256= seguido del HMAC-SHA256 en hexadecimal de X-Kiban-Timestamp, un punto y el cuerpo tal como llegó, con este secreto como llave. Descarta los avisos cuyo X-Kiban-Timestamp tenga más de 5 minutos. Sin secreto, el aviso llega sin firma")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -82,6 +85,12 @@ class LinkApi:
         :type test_case_id: str
         :param origin: Identificador libre del origen de la petición
         :type origin: str
+        :param url_callback: URL https a la que se avisa el resultado de la ejecución cuando termina
+        :type url_callback: str
+        :param x_api_key_callback: Viaja tal cual en la cabecera x-api-key del aviso a urlCallback
+        :type x_api_key_callback: str
+        :param secret_callback: De 32 a 256 caracteres. Con él, el aviso a urlCallback llega firmado en X-Kiban-Signature como sha256= seguido del HMAC-SHA256 en hexadecimal de X-Kiban-Timestamp, un punto y el cuerpo tal como llegó, con este secreto como llave. Descarta los avisos cuyo X-Kiban-Timestamp tenga más de 5 minutos. Sin secreto, el aviso llega sin firma
+        :type secret_callback: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -112,6 +121,9 @@ class LinkApi:
             test_case=test_case,
             test_case_id=test_case_id,
             origin=origin,
+            url_callback=url_callback,
+            x_api_key_callback=x_api_key_callback,
+            secret_callback=secret_callback,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -150,6 +162,9 @@ class LinkApi:
         test_case: Annotated[Optional[StrictStr], Field(description="Sandbox: nombre del test case que debe responder")] = None,
         test_case_id: Annotated[Optional[StrictStr], Field(description="Sandbox: id del test case que debe responder")] = None,
         origin: Annotated[Optional[StrictStr], Field(description="Identificador libre del origen de la petición")] = None,
+        url_callback: Annotated[Optional[StrictStr], Field(description="URL https a la que se avisa el resultado de la ejecución cuando termina")] = None,
+        x_api_key_callback: Annotated[Optional[StrictStr], Field(description="Viaja tal cual en la cabecera x-api-key del aviso a urlCallback")] = None,
+        secret_callback: Annotated[Optional[StrictStr], Field(description="De 32 a 256 caracteres. Con él, el aviso a urlCallback llega firmado en X-Kiban-Signature como sha256= seguido del HMAC-SHA256 en hexadecimal de X-Kiban-Timestamp, un punto y el cuerpo tal como llegó, con este secreto como llave. Descarta los avisos cuyo X-Kiban-Timestamp tenga más de 5 minutos. Sin secreto, el aviso llega sin firma")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -181,6 +196,12 @@ class LinkApi:
         :type test_case_id: str
         :param origin: Identificador libre del origen de la petición
         :type origin: str
+        :param url_callback: URL https a la que se avisa el resultado de la ejecución cuando termina
+        :type url_callback: str
+        :param x_api_key_callback: Viaja tal cual en la cabecera x-api-key del aviso a urlCallback
+        :type x_api_key_callback: str
+        :param secret_callback: De 32 a 256 caracteres. Con él, el aviso a urlCallback llega firmado en X-Kiban-Signature como sha256= seguido del HMAC-SHA256 en hexadecimal de X-Kiban-Timestamp, un punto y el cuerpo tal como llegó, con este secreto como llave. Descarta los avisos cuyo X-Kiban-Timestamp tenga más de 5 minutos. Sin secreto, el aviso llega sin firma
+        :type secret_callback: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -211,6 +232,9 @@ class LinkApi:
             test_case=test_case,
             test_case_id=test_case_id,
             origin=origin,
+            url_callback=url_callback,
+            x_api_key_callback=x_api_key_callback,
+            secret_callback=secret_callback,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -249,6 +273,9 @@ class LinkApi:
         test_case: Annotated[Optional[StrictStr], Field(description="Sandbox: nombre del test case que debe responder")] = None,
         test_case_id: Annotated[Optional[StrictStr], Field(description="Sandbox: id del test case que debe responder")] = None,
         origin: Annotated[Optional[StrictStr], Field(description="Identificador libre del origen de la petición")] = None,
+        url_callback: Annotated[Optional[StrictStr], Field(description="URL https a la que se avisa el resultado de la ejecución cuando termina")] = None,
+        x_api_key_callback: Annotated[Optional[StrictStr], Field(description="Viaja tal cual en la cabecera x-api-key del aviso a urlCallback")] = None,
+        secret_callback: Annotated[Optional[StrictStr], Field(description="De 32 a 256 caracteres. Con él, el aviso a urlCallback llega firmado en X-Kiban-Signature como sha256= seguido del HMAC-SHA256 en hexadecimal de X-Kiban-Timestamp, un punto y el cuerpo tal como llegó, con este secreto como llave. Descarta los avisos cuyo X-Kiban-Timestamp tenga más de 5 minutos. Sin secreto, el aviso llega sin firma")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -280,6 +307,12 @@ class LinkApi:
         :type test_case_id: str
         :param origin: Identificador libre del origen de la petición
         :type origin: str
+        :param url_callback: URL https a la que se avisa el resultado de la ejecución cuando termina
+        :type url_callback: str
+        :param x_api_key_callback: Viaja tal cual en la cabecera x-api-key del aviso a urlCallback
+        :type x_api_key_callback: str
+        :param secret_callback: De 32 a 256 caracteres. Con él, el aviso a urlCallback llega firmado en X-Kiban-Signature como sha256= seguido del HMAC-SHA256 en hexadecimal de X-Kiban-Timestamp, un punto y el cuerpo tal como llegó, con este secreto como llave. Descarta los avisos cuyo X-Kiban-Timestamp tenga más de 5 minutos. Sin secreto, el aviso llega sin firma
+        :type secret_callback: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -310,6 +343,9 @@ class LinkApi:
             test_case=test_case,
             test_case_id=test_case_id,
             origin=origin,
+            url_callback=url_callback,
+            x_api_key_callback=x_api_key_callback,
+            secret_callback=secret_callback,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -343,6 +379,9 @@ class LinkApi:
         test_case,
         test_case_id,
         origin,
+        url_callback,
+        x_api_key_callback,
+        secret_callback,
         _request_auth,
         _content_type,
         _headers,
@@ -384,6 +423,12 @@ class LinkApi:
         # process the header parameters
         if origin is not None:
             _header_params['origin'] = origin
+        if url_callback is not None:
+            _header_params['urlCallback'] = url_callback
+        if x_api_key_callback is not None:
+            _header_params['xApiKeyCallback'] = x_api_key_callback
+        if secret_callback is not None:
+            _header_params['secretCallback'] = secret_callback
         # process the form parameters
         # process the body parameter
         if body is not None:

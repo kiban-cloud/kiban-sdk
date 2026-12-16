@@ -14,7 +14,7 @@ Method | HTTP request | Description
 
 ## ExecuteService
 
-> ControllerMicroserviceModelMicroserviceDetailDto ExecuteService(ctx, service, subservice).Body(body).Sandbox(sandbox).TestCase(testCase).TestCaseId(testCaseId).Origin(origin).Execute()
+> ControllerMicroserviceModelMicroserviceDetailDto ExecuteService(ctx, service, subservice).Body(body).Sandbox(sandbox).TestCase(testCase).TestCaseId(testCaseId).Origin(origin).UrlCallback(urlCallback).XApiKeyCallback(xApiKeyCallback).SecretCallback(secretCallback).Execute()
 
 Ejecutar un servicio de link
 
@@ -40,10 +40,13 @@ func main() {
 	testCase := "testCase_example" // string | Sandbox: nombre del test case que debe responder (optional)
 	testCaseId := "testCaseId_example" // string | Sandbox: id del test case que debe responder (optional)
 	origin := "origin_example" // string | Identificador libre del origen de la petición (optional)
+	urlCallback := "urlCallback_example" // string | URL https a la que se avisa el resultado de la ejecución cuando termina (optional)
+	xApiKeyCallback := "xApiKeyCallback_example" // string | Viaja tal cual en la cabecera x-api-key del aviso a urlCallback (optional)
+	secretCallback := "secretCallback_example" // string | De 32 a 256 caracteres. Con él, el aviso a urlCallback llega firmado en X-Kiban-Signature como sha256= seguido del HMAC-SHA256 en hexadecimal de X-Kiban-Timestamp, un punto y el cuerpo tal como llegó, con este secreto como llave. Descarta los avisos cuyo X-Kiban-Timestamp tenga más de 5 minutos. Sin secreto, el aviso llega sin firma (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.LinkAPI.ExecuteService(context.Background(), service, subservice).Body(body).Sandbox(sandbox).TestCase(testCase).TestCaseId(testCaseId).Origin(origin).Execute()
+	resp, r, err := apiClient.LinkAPI.ExecuteService(context.Background(), service, subservice).Body(body).Sandbox(sandbox).TestCase(testCase).TestCaseId(testCaseId).Origin(origin).UrlCallback(urlCallback).XApiKeyCallback(xApiKeyCallback).SecretCallback(secretCallback).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `LinkAPI.ExecuteService``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -76,6 +79,9 @@ Name | Type | Description  | Notes
  **testCase** | **string** | Sandbox: nombre del test case que debe responder | 
  **testCaseId** | **string** | Sandbox: id del test case que debe responder | 
  **origin** | **string** | Identificador libre del origen de la petición | 
+ **urlCallback** | **string** | URL https a la que se avisa el resultado de la ejecución cuando termina | 
+ **xApiKeyCallback** | **string** | Viaja tal cual en la cabecera x-api-key del aviso a urlCallback | 
+ **secretCallback** | **string** | De 32 a 256 caracteres. Con él, el aviso a urlCallback llega firmado en X-Kiban-Signature como sha256&#x3D; seguido del HMAC-SHA256 en hexadecimal de X-Kiban-Timestamp, un punto y el cuerpo tal como llegó, con este secreto como llave. Descarta los avisos cuyo X-Kiban-Timestamp tenga más de 5 minutos. Sin secreto, el aviso llega sin firma | 
 
 ### Return type
 

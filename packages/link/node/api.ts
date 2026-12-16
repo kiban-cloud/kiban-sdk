@@ -113,11 +113,23 @@ export type ControllerMicroserviceModelVaultValidationDtoStatusEnum = typeof Con
 
 export interface ControllerTestCaseModelTestCaseOutputMany {
     'createdAt'?: string;
+    /**
+     * Default marca el caso que sandbox responde cuando no se indica testCaseId.
+     */
+    'default'?: boolean;
+    /**
+     * HttpCode es el código HTTP con el que sandbox responde este caso (200: la consulta sale bien).
+     */
+    'httpCode'?: number;
     'id'?: string;
     'modifiedAt'?: string;
     'name'?: string;
     'origin'?: string;
     'service'?: string;
+    /**
+     * Status es el status de la respuesta de sandbox con este caso; vacío equivale a SUCCESS.
+     */
+    'status'?: string;
     'subService'?: string;
 }
 
@@ -136,10 +148,13 @@ export const LinkApiAxiosParamCreator = function (configuration?: Configuration)
          * @param {string} [testCase] Sandbox: nombre del test case que debe responder
          * @param {string} [testCaseId] Sandbox: id del test case que debe responder
          * @param {string} [origin] Identificador libre del origen de la petición
+         * @param {string} [urlCallback] URL https a la que se avisa el resultado de la ejecución cuando termina
+         * @param {string} [xApiKeyCallback] Viaja tal cual en la cabecera x-api-key del aviso a urlCallback
+         * @param {string} [secretCallback] De 32 a 256 caracteres. Con él, el aviso a urlCallback llega firmado en X-Kiban-Signature como sha256&#x3D; seguido del HMAC-SHA256 en hexadecimal de X-Kiban-Timestamp, un punto y el cuerpo tal como llegó, con este secreto como llave. Descarta los avisos cuyo X-Kiban-Timestamp tenga más de 5 minutos. Sin secreto, el aviso llega sin firma
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        executeService: async (service: string, subservice: string, body: object, sandbox?: boolean, testCase?: string, testCaseId?: string, origin?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        executeService: async (service: string, subservice: string, body: object, sandbox?: boolean, testCase?: string, testCaseId?: string, origin?: string, urlCallback?: string, xApiKeyCallback?: string, secretCallback?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'service' is not null or undefined
             assertParamExists('executeService', 'service', service)
             // verify required parameter 'subservice' is not null or undefined
@@ -180,6 +195,15 @@ export const LinkApiAxiosParamCreator = function (configuration?: Configuration)
 
             if (origin != null) {
                 localVarHeaderParameter['origin'] = String(origin);
+            }
+            if (urlCallback != null) {
+                localVarHeaderParameter['urlCallback'] = String(urlCallback);
+            }
+            if (xApiKeyCallback != null) {
+                localVarHeaderParameter['xApiKeyCallback'] = String(xApiKeyCallback);
+            }
+            if (secretCallback != null) {
+                localVarHeaderParameter['secretCallback'] = String(secretCallback);
             }
             setSearchParams(localVarUrlObj, localVarQueryParameter);
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
@@ -411,11 +435,14 @@ export const LinkApiFp = function(configuration?: Configuration) {
          * @param {string} [testCase] Sandbox: nombre del test case que debe responder
          * @param {string} [testCaseId] Sandbox: id del test case que debe responder
          * @param {string} [origin] Identificador libre del origen de la petición
+         * @param {string} [urlCallback] URL https a la que se avisa el resultado de la ejecución cuando termina
+         * @param {string} [xApiKeyCallback] Viaja tal cual en la cabecera x-api-key del aviso a urlCallback
+         * @param {string} [secretCallback] De 32 a 256 caracteres. Con él, el aviso a urlCallback llega firmado en X-Kiban-Signature como sha256&#x3D; seguido del HMAC-SHA256 en hexadecimal de X-Kiban-Timestamp, un punto y el cuerpo tal como llegó, con este secreto como llave. Descarta los avisos cuyo X-Kiban-Timestamp tenga más de 5 minutos. Sin secreto, el aviso llega sin firma
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async executeService(service: string, subservice: string, body: object, sandbox?: boolean, testCase?: string, testCaseId?: string, origin?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ControllerMicroserviceModelMicroserviceDetailDto>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.executeService(service, subservice, body, sandbox, testCase, testCaseId, origin, options);
+        async executeService(service: string, subservice: string, body: object, sandbox?: boolean, testCase?: string, testCaseId?: string, origin?: string, urlCallback?: string, xApiKeyCallback?: string, secretCallback?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ControllerMicroserviceModelMicroserviceDetailDto>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.executeService(service, subservice, body, sandbox, testCase, testCaseId, origin, urlCallback, xApiKeyCallback, secretCallback, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['LinkApi.executeService']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -499,7 +526,7 @@ export const LinkApiFactory = function (configuration?: Configuration, basePath?
          * @throws {RequiredError}
          */
         executeService(requestParameters: LinkApiExecuteServiceRequest, options?: RawAxiosRequestConfig): AxiosPromise<ControllerMicroserviceModelMicroserviceDetailDto> {
-            return localVarFp.executeService(requestParameters.service, requestParameters.subservice, requestParameters.body, requestParameters.sandbox, requestParameters.testCase, requestParameters.testCaseId, requestParameters.origin, options).then((request) => request(axios, basePath));
+            return localVarFp.executeService(requestParameters.service, requestParameters.subservice, requestParameters.body, requestParameters.sandbox, requestParameters.testCase, requestParameters.testCaseId, requestParameters.origin, requestParameters.urlCallback, requestParameters.xApiKeyCallback, requestParameters.secretCallback, options).then((request) => request(axios, basePath));
         },
         /**
          * Devuelve una ejecución: su estatus, la respuesta procesada y el detalle de las llamadas al proveedor (apiData).
@@ -582,6 +609,21 @@ export interface LinkApiExecuteServiceRequest {
      * Identificador libre del origen de la petición
      */
     readonly origin?: string
+
+    /**
+     * URL https a la que se avisa el resultado de la ejecución cuando termina
+     */
+    readonly urlCallback?: string
+
+    /**
+     * Viaja tal cual en la cabecera x-api-key del aviso a urlCallback
+     */
+    readonly xApiKeyCallback?: string
+
+    /**
+     * De 32 a 256 caracteres. Con él, el aviso a urlCallback llega firmado en X-Kiban-Signature como sha256&#x3D; seguido del HMAC-SHA256 en hexadecimal de X-Kiban-Timestamp, un punto y el cuerpo tal como llegó, con este secreto como llave. Descarta los avisos cuyo X-Kiban-Timestamp tenga más de 5 minutos. Sin secreto, el aviso llega sin firma
+     */
+    readonly secretCallback?: string
 }
 
 /**
@@ -686,7 +728,7 @@ export class LinkApi extends BaseAPI {
      * @throws {RequiredError}
      */
     public executeService(requestParameters: LinkApiExecuteServiceRequest, options?: RawAxiosRequestConfig) {
-        return LinkApiFp(this.configuration).executeService(requestParameters.service, requestParameters.subservice, requestParameters.body, requestParameters.sandbox, requestParameters.testCase, requestParameters.testCaseId, requestParameters.origin, options).then((request) => request(this.axios, this.basePath));
+        return LinkApiFp(this.configuration).executeService(requestParameters.service, requestParameters.subservice, requestParameters.body, requestParameters.sandbox, requestParameters.testCase, requestParameters.testCaseId, requestParameters.origin, requestParameters.urlCallback, requestParameters.xApiKeyCallback, requestParameters.secretCallback, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

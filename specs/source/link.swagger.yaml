@@ -162,6 +162,14 @@ definitions:
     properties:
       createdAt:
         type: string
+      default:
+        description: Default marca el caso que sandbox responde cuando no se indica
+          testCaseId.
+        type: boolean
+      httpCode:
+        description: 'HttpCode es el código HTTP con el que sandbox responde este
+          caso (200: la consulta sale bien).'
+        type: integer
       id:
         type: string
       modifiedAt:
@@ -171,6 +179,10 @@ definitions:
       origin:
         type: string
       service:
+        type: string
+      status:
+        description: Status es el status de la respuesta de sandbox con este caso;
+          vacío equivale a SUCCESS.
         type: string
       subService:
         type: string
@@ -431,6 +443,23 @@ paths:
       - description: Identificador libre del origen de la petición
         in: header
         name: origin
+        type: string
+      - description: URL https a la que se avisa el resultado de la ejecución cuando
+          termina
+        in: header
+        name: urlCallback
+        type: string
+      - description: Viaja tal cual en la cabecera x-api-key del aviso a urlCallback
+        in: header
+        name: xApiKeyCallback
+        type: string
+      - description: De 32 a 256 caracteres. Con él, el aviso a urlCallback llega
+          firmado en X-Kiban-Signature como sha256= seguido del HMAC-SHA256 en hexadecimal
+          de X-Kiban-Timestamp, un punto y el cuerpo tal como llegó, con este secreto
+          como llave. Descarta los avisos cuyo X-Kiban-Timestamp tenga más de 5 minutos.
+          Sin secreto, el aviso llega sin firma
+        in: header
+        name: secretCallback
         type: string
       - description: Datos del servicio; cada servicio define sus campos
         in: body
