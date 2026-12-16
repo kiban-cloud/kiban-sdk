@@ -259,6 +259,21 @@ paths:
           name: origin
           schema:
             type: string
+        - description: URL https a la que se avisa el resultado de la ejecución cuando termina
+          in: header
+          name: urlCallback
+          schema:
+            type: string
+        - description: Viaja tal cual en la cabecera x-api-key del aviso a urlCallback
+          in: header
+          name: xApiKeyCallback
+          schema:
+            type: string
+        - description: De 32 a 256 caracteres. Con él, el aviso a urlCallback llega firmado en X-Kiban-Signature como sha256= seguido del HMAC-SHA256 en hexadecimal de X-Kiban-Timestamp, un punto y el cuerpo tal como llegó, con este secreto como llave. Descarta los avisos cuyo X-Kiban-Timestamp tenga más de 5 minutos. Sin secreto, el aviso llega sin firma
+          in: header
+          name: secretCallback
+          schema:
+            type: string
       requestBody:
         content:
           application/json:

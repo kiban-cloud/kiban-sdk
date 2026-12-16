@@ -33,6 +33,9 @@ let sandbox: boolean; //Modo sandbox. Tiene que coincidir con el modo de la API 
 let testCase: string; //Sandbox: nombre del test case que debe responder (optional) (default to undefined)
 let testCaseId: string; //Sandbox: id del test case que debe responder (optional) (default to undefined)
 let origin: string; //Identificador libre del origen de la petición (optional) (default to undefined)
+let urlCallback: string; //URL https a la que se avisa el resultado de la ejecución cuando termina (optional) (default to undefined)
+let xApiKeyCallback: string; //Viaja tal cual en la cabecera x-api-key del aviso a urlCallback (optional) (default to undefined)
+let secretCallback: string; //De 32 a 256 caracteres. Con él, el aviso a urlCallback llega firmado en X-Kiban-Signature como sha256= seguido del HMAC-SHA256 en hexadecimal de X-Kiban-Timestamp, un punto y el cuerpo tal como llegó, con este secreto como llave. Descarta los avisos cuyo X-Kiban-Timestamp tenga más de 5 minutos. Sin secreto, el aviso llega sin firma (optional) (default to undefined)
 
 const { status, data } = await apiInstance.executeService(
     service,
@@ -41,7 +44,10 @@ const { status, data } = await apiInstance.executeService(
     sandbox,
     testCase,
     testCaseId,
-    origin
+    origin,
+    urlCallback,
+    xApiKeyCallback,
+    secretCallback
 );
 ```
 
@@ -56,6 +62,9 @@ const { status, data } = await apiInstance.executeService(
 | **testCase** | [**string**] | Sandbox: nombre del test case que debe responder | (optional) defaults to undefined|
 | **testCaseId** | [**string**] | Sandbox: id del test case que debe responder | (optional) defaults to undefined|
 | **origin** | [**string**] | Identificador libre del origen de la petición | (optional) defaults to undefined|
+| **urlCallback** | [**string**] | URL https a la que se avisa el resultado de la ejecución cuando termina | (optional) defaults to undefined|
+| **xApiKeyCallback** | [**string**] | Viaja tal cual en la cabecera x-api-key del aviso a urlCallback | (optional) defaults to undefined|
+| **secretCallback** | [**string**] | De 32 a 256 caracteres. Con él, el aviso a urlCallback llega firmado en X-Kiban-Signature como sha256&#x3D; seguido del HMAC-SHA256 en hexadecimal de X-Kiban-Timestamp, un punto y el cuerpo tal como llegó, con este secreto como llave. Descarta los avisos cuyo X-Kiban-Timestamp tenga más de 5 minutos. Sin secreto, el aviso llega sin firma | (optional) defaults to undefined|
 
 
 ### Return type

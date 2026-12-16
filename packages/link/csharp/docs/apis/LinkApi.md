@@ -12,7 +12,7 @@ All URIs are relative to *https://link.kiban.com*
 
 <a id="executeservice"></a>
 # **ExecuteService**
-> ControllerMicroserviceModelMicroserviceDetailDto ExecuteService (string service, string subservice, Object body, bool sandbox = null, string testCase = null, string testCaseId = null, string origin = null)
+> ControllerMicroserviceModelMicroserviceDetailDto ExecuteService (string service, string subservice, Object body, bool sandbox = null, string testCase = null, string testCaseId = null, string origin = null, string urlCallback = null, string xApiKeyCallback = null, string secretCallback = null)
 
 Ejecutar un servicio de link
 
@@ -30,6 +30,9 @@ Ejecuta un servicio del catálogo de link (p. ej. curp/validate, sat/rfc_validat
 | **testCase** | **string** | Sandbox: nombre del test case que debe responder | [optional]  |
 | **testCaseId** | **string** | Sandbox: id del test case que debe responder | [optional]  |
 | **origin** | **string** | Identificador libre del origen de la petición | [optional]  |
+| **urlCallback** | **string** | URL https a la que se avisa el resultado de la ejecución cuando termina | [optional]  |
+| **xApiKeyCallback** | **string** | Viaja tal cual en la cabecera x-api-key del aviso a urlCallback | [optional]  |
+| **secretCallback** | **string** | De 32 a 256 caracteres. Con él, el aviso a urlCallback llega firmado en X-Kiban-Signature como sha256&#x3D; seguido del HMAC-SHA256 en hexadecimal de X-Kiban-Timestamp, un punto y el cuerpo tal como llegó, con este secreto como llave. Descarta los avisos cuyo X-Kiban-Timestamp tenga más de 5 minutos. Sin secreto, el aviso llega sin firma | [optional]  |
 
 ### Return type
 

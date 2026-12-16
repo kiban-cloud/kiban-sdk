@@ -350,6 +350,35 @@ paths:
         schema:
           type: string
         style: simple
+      - description: URL https a la que se avisa el resultado de la ejecución cuando
+          termina
+        explode: false
+        in: header
+        name: urlCallback
+        required: false
+        schema:
+          type: string
+        style: simple
+      - description: Viaja tal cual en la cabecera x-api-key del aviso a urlCallback
+        explode: false
+        in: header
+        name: xApiKeyCallback
+        required: false
+        schema:
+          type: string
+        style: simple
+      - description: "De 32 a 256 caracteres. Con él, el aviso a urlCallback llega\
+          \ firmado en X-Kiban-Signature como sha256= seguido del HMAC-SHA256 en hexadecimal\
+          \ de X-Kiban-Timestamp, un punto y el cuerpo tal como llegó, con este secreto\
+          \ como llave. Descarta los avisos cuyo X-Kiban-Timestamp tenga más de 5\
+          \ minutos. Sin secreto, el aviso llega sin firma"
+        explode: false
+        in: header
+        name: secretCallback
+        required: false
+        schema:
+          type: string
+        style: simple
       requestBody:
         content:
           application/json:

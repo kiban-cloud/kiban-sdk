@@ -76,7 +76,7 @@ public class LinkApi {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
-    private okhttp3.Call executeServiceCall(@javax.annotation.Nonnull String service, @javax.annotation.Nonnull String subservice, @javax.annotation.Nonnull Object body, @javax.annotation.Nullable Boolean sandbox, @javax.annotation.Nullable String testCase, @javax.annotation.Nullable String testCaseId, @javax.annotation.Nullable String origin, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call executeServiceCall(@javax.annotation.Nonnull String service, @javax.annotation.Nonnull String subservice, @javax.annotation.Nonnull Object body, @javax.annotation.Nullable Boolean sandbox, @javax.annotation.Nullable String testCase, @javax.annotation.Nullable String testCaseId, @javax.annotation.Nullable String origin, @javax.annotation.Nullable String urlCallback, @javax.annotation.Nullable String xApiKeyCallback, @javax.annotation.Nullable String secretCallback, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -136,12 +136,27 @@ public class LinkApi {
         }
 
 
+        if (urlCallback != null) {
+            localVarHeaderParams.put("urlCallback", localVarApiClient.parameterToString(urlCallback));
+        }
+
+
+        if (xApiKeyCallback != null) {
+            localVarHeaderParams.put("xApiKeyCallback", localVarApiClient.parameterToString(xApiKeyCallback));
+        }
+
+
+        if (secretCallback != null) {
+            localVarHeaderParams.put("secretCallback", localVarApiClient.parameterToString(secretCallback));
+        }
+
+
         String[] localVarAuthNames = new String[] { "ApiKeyAuth" };
         return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call executeServiceValidateBeforeCall(@javax.annotation.Nonnull String service, @javax.annotation.Nonnull String subservice, @javax.annotation.Nonnull Object body, @javax.annotation.Nullable Boolean sandbox, @javax.annotation.Nullable String testCase, @javax.annotation.Nullable String testCaseId, @javax.annotation.Nullable String origin, final ApiCallback _callback) throws ApiException {
+    private okhttp3.Call executeServiceValidateBeforeCall(@javax.annotation.Nonnull String service, @javax.annotation.Nonnull String subservice, @javax.annotation.Nonnull Object body, @javax.annotation.Nullable Boolean sandbox, @javax.annotation.Nullable String testCase, @javax.annotation.Nullable String testCaseId, @javax.annotation.Nullable String origin, @javax.annotation.Nullable String urlCallback, @javax.annotation.Nullable String xApiKeyCallback, @javax.annotation.Nullable String secretCallback, final ApiCallback _callback) throws ApiException {
         // verify the required parameter 'service' is set
         if (service == null) {
             throw new ApiException("Missing the required parameter 'service' when calling executeService(Async)");
@@ -157,20 +172,20 @@ public class LinkApi {
             throw new ApiException("Missing the required parameter 'body' when calling executeService(Async)");
         }
 
-        return executeServiceCall(service, subservice, body, sandbox, testCase, testCaseId, origin, _callback);
+        return executeServiceCall(service, subservice, body, sandbox, testCase, testCaseId, origin, urlCallback, xApiKeyCallback, secretCallback, _callback);
 
     }
 
 
-    private ApiResponse<ControllerMicroserviceModelMicroserviceDetailDto> executeServiceWithHttpInfo(@javax.annotation.Nonnull String service, @javax.annotation.Nonnull String subservice, @javax.annotation.Nonnull Object body, @javax.annotation.Nullable Boolean sandbox, @javax.annotation.Nullable String testCase, @javax.annotation.Nullable String testCaseId, @javax.annotation.Nullable String origin) throws ApiException {
-        okhttp3.Call localVarCall = executeServiceValidateBeforeCall(service, subservice, body, sandbox, testCase, testCaseId, origin, null);
+    private ApiResponse<ControllerMicroserviceModelMicroserviceDetailDto> executeServiceWithHttpInfo(@javax.annotation.Nonnull String service, @javax.annotation.Nonnull String subservice, @javax.annotation.Nonnull Object body, @javax.annotation.Nullable Boolean sandbox, @javax.annotation.Nullable String testCase, @javax.annotation.Nullable String testCaseId, @javax.annotation.Nullable String origin, @javax.annotation.Nullable String urlCallback, @javax.annotation.Nullable String xApiKeyCallback, @javax.annotation.Nullable String secretCallback) throws ApiException {
+        okhttp3.Call localVarCall = executeServiceValidateBeforeCall(service, subservice, body, sandbox, testCase, testCaseId, origin, urlCallback, xApiKeyCallback, secretCallback, null);
         Type localVarReturnType = new TypeToken<ControllerMicroserviceModelMicroserviceDetailDto>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    private okhttp3.Call executeServiceAsync(@javax.annotation.Nonnull String service, @javax.annotation.Nonnull String subservice, @javax.annotation.Nonnull Object body, @javax.annotation.Nullable Boolean sandbox, @javax.annotation.Nullable String testCase, @javax.annotation.Nullable String testCaseId, @javax.annotation.Nullable String origin, final ApiCallback<ControllerMicroserviceModelMicroserviceDetailDto> _callback) throws ApiException {
+    private okhttp3.Call executeServiceAsync(@javax.annotation.Nonnull String service, @javax.annotation.Nonnull String subservice, @javax.annotation.Nonnull Object body, @javax.annotation.Nullable Boolean sandbox, @javax.annotation.Nullable String testCase, @javax.annotation.Nullable String testCaseId, @javax.annotation.Nullable String origin, @javax.annotation.Nullable String urlCallback, @javax.annotation.Nullable String xApiKeyCallback, @javax.annotation.Nullable String secretCallback, final ApiCallback<ControllerMicroserviceModelMicroserviceDetailDto> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = executeServiceValidateBeforeCall(service, subservice, body, sandbox, testCase, testCaseId, origin, _callback);
+        okhttp3.Call localVarCall = executeServiceValidateBeforeCall(service, subservice, body, sandbox, testCase, testCaseId, origin, urlCallback, xApiKeyCallback, secretCallback, _callback);
         Type localVarReturnType = new TypeToken<ControllerMicroserviceModelMicroserviceDetailDto>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -191,6 +206,12 @@ public class LinkApi {
         private String testCaseId;
         @javax.annotation.Nullable
         private String origin;
+        @javax.annotation.Nullable
+        private String urlCallback;
+        @javax.annotation.Nullable
+        private String xApiKeyCallback;
+        @javax.annotation.Nullable
+        private String secretCallback;
 
         private APIexecuteServiceRequest(@javax.annotation.Nonnull String service, @javax.annotation.Nonnull String subservice, @javax.annotation.Nonnull Object body) {
             this.service = service;
@@ -239,6 +260,36 @@ public class LinkApi {
         }
 
         /**
+         * Set urlCallback
+         * @param urlCallback URL https a la que se avisa el resultado de la ejecución cuando termina (optional)
+         * @return APIexecuteServiceRequest
+         */
+        public APIexecuteServiceRequest urlCallback(@javax.annotation.Nullable String urlCallback) {
+            this.urlCallback = urlCallback;
+            return this;
+        }
+
+        /**
+         * Set xApiKeyCallback
+         * @param xApiKeyCallback Viaja tal cual en la cabecera x-api-key del aviso a urlCallback (optional)
+         * @return APIexecuteServiceRequest
+         */
+        public APIexecuteServiceRequest xApiKeyCallback(@javax.annotation.Nullable String xApiKeyCallback) {
+            this.xApiKeyCallback = xApiKeyCallback;
+            return this;
+        }
+
+        /**
+         * Set secretCallback
+         * @param secretCallback De 32 a 256 caracteres. Con él, el aviso a urlCallback llega firmado en X-Kiban-Signature como sha256&#x3D; seguido del HMAC-SHA256 en hexadecimal de X-Kiban-Timestamp, un punto y el cuerpo tal como llegó, con este secreto como llave. Descarta los avisos cuyo X-Kiban-Timestamp tenga más de 5 minutos. Sin secreto, el aviso llega sin firma (optional)
+         * @return APIexecuteServiceRequest
+         */
+        public APIexecuteServiceRequest secretCallback(@javax.annotation.Nullable String secretCallback) {
+            this.secretCallback = secretCallback;
+            return this;
+        }
+
+        /**
          * Build call for executeService
          * @param _callback ApiCallback API callback
          * @return Call to execute
@@ -259,7 +310,7 @@ public class LinkApi {
          </table>
          */
         public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
-            return executeServiceCall(service, subservice, body, sandbox, testCase, testCaseId, origin, _callback);
+            return executeServiceCall(service, subservice, body, sandbox, testCase, testCaseId, origin, urlCallback, xApiKeyCallback, secretCallback, _callback);
         }
 
         /**
@@ -282,7 +333,7 @@ public class LinkApi {
          </table>
          */
         public ControllerMicroserviceModelMicroserviceDetailDto execute() throws ApiException {
-            ApiResponse<ControllerMicroserviceModelMicroserviceDetailDto> localVarResp = executeServiceWithHttpInfo(service, subservice, body, sandbox, testCase, testCaseId, origin);
+            ApiResponse<ControllerMicroserviceModelMicroserviceDetailDto> localVarResp = executeServiceWithHttpInfo(service, subservice, body, sandbox, testCase, testCaseId, origin, urlCallback, xApiKeyCallback, secretCallback);
             return localVarResp.getData();
         }
 
@@ -306,7 +357,7 @@ public class LinkApi {
          </table>
          */
         public ApiResponse<ControllerMicroserviceModelMicroserviceDetailDto> executeWithHttpInfo() throws ApiException {
-            return executeServiceWithHttpInfo(service, subservice, body, sandbox, testCase, testCaseId, origin);
+            return executeServiceWithHttpInfo(service, subservice, body, sandbox, testCase, testCaseId, origin, urlCallback, xApiKeyCallback, secretCallback);
         }
 
         /**
@@ -330,7 +381,7 @@ public class LinkApi {
          </table>
          */
         public okhttp3.Call executeAsync(final ApiCallback<ControllerMicroserviceModelMicroserviceDetailDto> _callback) throws ApiException {
-            return executeServiceAsync(service, subservice, body, sandbox, testCase, testCaseId, origin, _callback);
+            return executeServiceAsync(service, subservice, body, sandbox, testCase, testCaseId, origin, urlCallback, xApiKeyCallback, secretCallback, _callback);
         }
     }
 
