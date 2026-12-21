@@ -22,7 +22,11 @@ var _ MappedNullable = &ControllerWorkflooModelExecute{}
 
 // ControllerWorkflooModelExecute struct for ControllerWorkflooModelExecute
 type ControllerWorkflooModelExecute struct {
+	// Opcional, de 32 a 256 caracteres. Con él, cada aviso al callbackUrl llega firmado en la cabecera X-Kiban-Signature: \"sha256=\" seguido del HMAC-SHA256 en hexadecimal de X-Kiban-Timestamp, un punto y el cuerpo tal como llegó, con este secreto como llave. Descarta los avisos cuyo X-Kiban-Timestamp tenga más de 5 minutos. Sin secreto, el aviso llega sin firma.
+	CallbackSecret *string `json:"callbackSecret,omitempty"`
+	// URL https a la que se avisa cada cambio de estado de la ejecución, con el mismo cuerpo que regresa GET /api/v1/workfloo/status/{id}.
 	CallbackUrl *string `json:"callbackUrl,omitempty"`
+	// Opcional. Viaja tal cual en la cabecera x-api-key de cada aviso al callbackUrl.
 	CallbackXApiKey *string `json:"callbackXApiKey,omitempty"`
 	Document map[string]interface{} `json:"document,omitempty"`
 	Form map[string]interface{} `json:"form,omitempty"`
@@ -48,6 +52,38 @@ func NewControllerWorkflooModelExecute(idWorkflooDefinition string) *ControllerW
 func NewControllerWorkflooModelExecuteWithDefaults() *ControllerWorkflooModelExecute {
 	this := ControllerWorkflooModelExecute{}
 	return &this
+}
+
+// GetCallbackSecret returns the CallbackSecret field value if set, zero value otherwise.
+func (o *ControllerWorkflooModelExecute) GetCallbackSecret() string {
+	if o == nil || IsNil(o.CallbackSecret) {
+		var ret string
+		return ret
+	}
+	return *o.CallbackSecret
+}
+
+// GetCallbackSecretOk returns a tuple with the CallbackSecret field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ControllerWorkflooModelExecute) GetCallbackSecretOk() (*string, bool) {
+	if o == nil || IsNil(o.CallbackSecret) {
+		return nil, false
+	}
+	return o.CallbackSecret, true
+}
+
+// HasCallbackSecret returns a boolean if a field has been set.
+func (o *ControllerWorkflooModelExecute) HasCallbackSecret() bool {
+	if o != nil && !IsNil(o.CallbackSecret) {
+		return true
+	}
+
+	return false
+}
+
+// SetCallbackSecret gets a reference to the given string and assigns it to the CallbackSecret field.
+func (o *ControllerWorkflooModelExecute) SetCallbackSecret(v string) {
+	o.CallbackSecret = &v
 }
 
 // GetCallbackUrl returns the CallbackUrl field value if set, zero value otherwise.
@@ -246,6 +282,9 @@ func (o ControllerWorkflooModelExecute) MarshalJSON() ([]byte, error) {
 
 func (o ControllerWorkflooModelExecute) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.CallbackSecret) {
+		toSerialize["callbackSecret"] = o.CallbackSecret
+	}
 	if !IsNil(o.CallbackUrl) {
 		toSerialize["callbackUrl"] = o.CallbackUrl
 	}

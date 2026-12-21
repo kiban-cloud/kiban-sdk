@@ -20,6 +20,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from typing_extensions import Annotated
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -28,13 +29,14 @@ class ControllerWorkflooModelExecute(BaseModel):
     """
     ControllerWorkflooModelExecute
     """ # noqa: E501
-    callback_url: Optional[StrictStr] = Field(default=None, alias="callbackUrl")
-    callback_x_api_key: Optional[StrictStr] = Field(default=None, alias="callbackXApiKey")
+    callback_secret: Optional[Annotated[str, Field(min_length=32, strict=True, max_length=256)]] = Field(default=None, description="Opcional, de 32 a 256 caracteres. Con él, cada aviso al callbackUrl llega firmado en la cabecera X-Kiban-Signature: \"sha256=\" seguido del HMAC-SHA256 en hexadecimal de X-Kiban-Timestamp, un punto y el cuerpo tal como llegó, con este secreto como llave. Descarta los avisos cuyo X-Kiban-Timestamp tenga más de 5 minutos. Sin secreto, el aviso llega sin firma.", alias="callbackSecret")
+    callback_url: Optional[StrictStr] = Field(default=None, description="URL https a la que se avisa cada cambio de estado de la ejecución, con el mismo cuerpo que regresa GET /api/v1/workfloo/status/{id}.", alias="callbackUrl")
+    callback_x_api_key: Optional[StrictStr] = Field(default=None, description="Opcional. Viaja tal cual en la cabecera x-api-key de cada aviso al callbackUrl.", alias="callbackXApiKey")
     document: Optional[Dict[str, Any]] = None
     form: Optional[Dict[str, Any]] = None
     id_workfloo_definition: StrictStr = Field(alias="idWorkflooDefinition")
     scenario_id: Optional[StrictStr] = Field(default=None, alias="scenarioId")
-    __properties: ClassVar[List[str]] = ["callbackUrl", "callbackXApiKey", "document", "form", "idWorkflooDefinition", "scenarioId"]
+    __properties: ClassVar[List[str]] = ["callbackSecret", "callbackUrl", "callbackXApiKey", "document", "form", "idWorkflooDefinition", "scenarioId"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -97,6 +99,7 @@ class ControllerWorkflooModelExecute(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "callbackSecret": obj.get("callbackSecret"),
             "callbackUrl": obj.get("callbackUrl"),
             "callbackXApiKey": obj.get("callbackXApiKey"),
             "document": obj.get("document"),

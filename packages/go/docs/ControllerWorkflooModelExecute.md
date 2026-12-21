@@ -4,8 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**CallbackUrl** | Pointer to **string** |  | [optional] 
-**CallbackXApiKey** | Pointer to **string** |  | [optional] 
+**CallbackSecret** | Pointer to **string** | Opcional, de 32 a 256 caracteres. Con él, cada aviso al callbackUrl llega firmado en la cabecera X-Kiban-Signature: \&quot;sha256&#x3D;\&quot; seguido del HMAC-SHA256 en hexadecimal de X-Kiban-Timestamp, un punto y el cuerpo tal como llegó, con este secreto como llave. Descarta los avisos cuyo X-Kiban-Timestamp tenga más de 5 minutos. Sin secreto, el aviso llega sin firma. | [optional] 
+**CallbackUrl** | Pointer to **string** | URL https a la que se avisa cada cambio de estado de la ejecución, con el mismo cuerpo que regresa GET /api/v1/workfloo/status/{id}. | [optional] 
+**CallbackXApiKey** | Pointer to **string** | Opcional. Viaja tal cual en la cabecera x-api-key de cada aviso al callbackUrl. | [optional] 
 **Document** | Pointer to **map[string]interface{}** |  | [optional] 
 **Form** | Pointer to **map[string]interface{}** |  | [optional] 
 **IdWorkflooDefinition** | **string** |  | 
@@ -29,6 +30,31 @@ will change when the set of required properties is changed
 NewControllerWorkflooModelExecuteWithDefaults instantiates a new ControllerWorkflooModelExecute object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
+
+### GetCallbackSecret
+
+`func (o *ControllerWorkflooModelExecute) GetCallbackSecret() string`
+
+GetCallbackSecret returns the CallbackSecret field if non-nil, zero value otherwise.
+
+### GetCallbackSecretOk
+
+`func (o *ControllerWorkflooModelExecute) GetCallbackSecretOk() (*string, bool)`
+
+GetCallbackSecretOk returns a tuple with the CallbackSecret field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCallbackSecret
+
+`func (o *ControllerWorkflooModelExecute) SetCallbackSecret(v string)`
+
+SetCallbackSecret sets CallbackSecret field to given value.
+
+### HasCallbackSecret
+
+`func (o *ControllerWorkflooModelExecute) HasCallbackSecret() bool`
+
+HasCallbackSecret returns a boolean if a field has been set.
 
 ### GetCallbackUrl
 
