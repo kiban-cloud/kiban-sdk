@@ -35,6 +35,9 @@ type ApiExecuteServiceRequest struct {
 	testCase *string
 	testCaseId *string
 	origin *string
+	urlCallback *string
+	xApiKeyCallback *string
+	secretCallback *string
 }
 
 // Datos del servicio; cada servicio define sus campos
@@ -64,6 +67,24 @@ func (r ApiExecuteServiceRequest) TestCaseId(testCaseId string) ApiExecuteServic
 // Identificador libre del origen de la petición
 func (r ApiExecuteServiceRequest) Origin(origin string) ApiExecuteServiceRequest {
 	r.origin = &origin
+	return r
+}
+
+// URL https a la que se avisa el resultado de la ejecución cuando termina
+func (r ApiExecuteServiceRequest) UrlCallback(urlCallback string) ApiExecuteServiceRequest {
+	r.urlCallback = &urlCallback
+	return r
+}
+
+// Viaja tal cual en la cabecera x-api-key del aviso a urlCallback
+func (r ApiExecuteServiceRequest) XApiKeyCallback(xApiKeyCallback string) ApiExecuteServiceRequest {
+	r.xApiKeyCallback = &xApiKeyCallback
+	return r
+}
+
+// De 32 a 256 caracteres. Con él, el aviso a urlCallback llega firmado en X-Kiban-Signature como sha256&#x3D; seguido del HMAC-SHA256 en hexadecimal de X-Kiban-Timestamp, un punto y el cuerpo tal como llegó, con este secreto como llave. Descarta los avisos cuyo X-Kiban-Timestamp tenga más de 5 minutos. Sin secreto, el aviso llega sin firma
+func (r ApiExecuteServiceRequest) SecretCallback(secretCallback string) ApiExecuteServiceRequest {
+	r.secretCallback = &secretCallback
 	return r
 }
 
@@ -144,6 +165,15 @@ func (a *LinkAPIService) ExecuteServiceExecute(r ApiExecuteServiceRequest) (*Con
 	}
 	if r.origin != nil {
 		parameterAddToHeaderOrQuery(localVarHeaderParams, "origin", r.origin, "simple", "")
+	}
+	if r.urlCallback != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "urlCallback", r.urlCallback, "simple", "")
+	}
+	if r.xApiKeyCallback != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "xApiKeyCallback", r.xApiKeyCallback, "simple", "")
+	}
+	if r.secretCallback != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "secretCallback", r.secretCallback, "simple", "")
 	}
 	// body params
 	localVarPostBody = r.body

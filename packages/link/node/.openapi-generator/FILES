@@ -17,6 +17,7 @@ docs/ControllerMicroserviceModelValidationErrorDto.md
 docs/ControllerMicroserviceModelVaultNameDto.md
 docs/ControllerMicroserviceModelVaultValidationDto.md
 docs/ControllerTestCaseModelTestCaseOutputMany.md
+docs/DomainTestCaseModelTestCaseMatcher.md
 docs/LinkApi.md
 docs/VaultApi.md
 git_push.sh

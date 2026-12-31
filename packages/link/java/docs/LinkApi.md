@@ -13,7 +13,7 @@ All URIs are relative to *https://link.kiban.com*
 
 <a id="executeService"></a>
 # **executeService**
-> ControllerMicroserviceModelMicroserviceDetailDto executeService(service, subservice, body).sandbox(sandbox).testCase(testCase).testCaseId(testCaseId).origin(origin).execute();
+> ControllerMicroserviceModelMicroserviceDetailDto executeService(service, subservice, body).sandbox(sandbox).testCase(testCase).testCaseId(testCaseId).origin(origin).urlCallback(urlCallback).xApiKeyCallback(xApiKeyCallback).secretCallback(secretCallback).execute();
 
 Ejecutar un servicio de link
 
@@ -48,12 +48,18 @@ public class Example {
     String testCase = "testCase_example"; // String | Sandbox: nombre del test case que debe responder
     String testCaseId = "testCaseId_example"; // String | Sandbox: id del test case que debe responder
     String origin = "origin_example"; // String | Identificador libre del origen de la petición
+    String urlCallback = "urlCallback_example"; // String | URL https a la que se avisa el resultado de la ejecución cuando termina
+    String xApiKeyCallback = "xApiKeyCallback_example"; // String | Viaja tal cual en la cabecera x-api-key del aviso a urlCallback
+    String secretCallback = "secretCallback_example"; // String | De 32 a 256 caracteres. Con él, el aviso a urlCallback llega firmado en X-Kiban-Signature como sha256= seguido del HMAC-SHA256 en hexadecimal de X-Kiban-Timestamp, un punto y el cuerpo tal como llegó, con este secreto como llave. Descarta los avisos cuyo X-Kiban-Timestamp tenga más de 5 minutos. Sin secreto, el aviso llega sin firma
     try {
       ControllerMicroserviceModelMicroserviceDetailDto result = apiInstance.executeService(service, subservice, body)
             .sandbox(sandbox)
             .testCase(testCase)
             .testCaseId(testCaseId)
             .origin(origin)
+            .urlCallback(urlCallback)
+            .xApiKeyCallback(xApiKeyCallback)
+            .secretCallback(secretCallback)
             .execute();
       System.out.println(result);
     } catch (ApiException e) {
@@ -78,6 +84,9 @@ public class Example {
 | **testCase** | **String**| Sandbox: nombre del test case que debe responder | [optional] |
 | **testCaseId** | **String**| Sandbox: id del test case que debe responder | [optional] |
 | **origin** | **String**| Identificador libre del origen de la petición | [optional] |
+| **urlCallback** | **String**| URL https a la que se avisa el resultado de la ejecución cuando termina | [optional] |
+| **xApiKeyCallback** | **String**| Viaja tal cual en la cabecera x-api-key del aviso a urlCallback | [optional] |
+| **secretCallback** | **String**| De 32 a 256 caracteres. Con él, el aviso a urlCallback llega firmado en X-Kiban-Signature como sha256&#x3D; seguido del HMAC-SHA256 en hexadecimal de X-Kiban-Timestamp, un punto y el cuerpo tal como llegó, con este secreto como llave. Descarta los avisos cuyo X-Kiban-Timestamp tenga más de 5 minutos. Sin secreto, el aviso llega sin firma | [optional] |
 
 ### Return type
 

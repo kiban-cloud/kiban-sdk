@@ -53,9 +53,12 @@ namespace Kiban.Link.Api
         /// <param name="testCase">Sandbox: nombre del test case que debe responder (optional)</param>
         /// <param name="testCaseId">Sandbox: id del test case que debe responder (optional)</param>
         /// <param name="origin">Identificador libre del origen de la petición (optional)</param>
+        /// <param name="urlCallback">URL https a la que se avisa el resultado de la ejecución cuando termina (optional)</param>
+        /// <param name="xApiKeyCallback">Viaja tal cual en la cabecera x-api-key del aviso a urlCallback (optional)</param>
+        /// <param name="secretCallback">De 32 a 256 caracteres. Con él, el aviso a urlCallback llega firmado en X-Kiban-Signature como sha256&#x3D; seguido del HMAC-SHA256 en hexadecimal de X-Kiban-Timestamp, un punto y el cuerpo tal como llegó, con este secreto como llave. Descarta los avisos cuyo X-Kiban-Timestamp tenga más de 5 minutos. Sin secreto, el aviso llega sin firma (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IExecuteServiceApiResponse"/>&gt;</returns>
-        Task<IExecuteServiceApiResponse> ExecuteServiceAsync(string service, string subservice, Object body, Option<bool> sandbox = default, Option<string> testCase = default, Option<string> testCaseId = default, Option<string> origin = default, System.Threading.CancellationToken cancellationToken = default);
+        Task<IExecuteServiceApiResponse> ExecuteServiceAsync(string service, string subservice, Object body, Option<bool> sandbox = default, Option<string> testCase = default, Option<string> testCaseId = default, Option<string> origin = default, Option<string> urlCallback = default, Option<string> xApiKeyCallback = default, Option<string> secretCallback = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Ejecutar un servicio de link
@@ -70,9 +73,12 @@ namespace Kiban.Link.Api
         /// <param name="testCase">Sandbox: nombre del test case que debe responder (optional)</param>
         /// <param name="testCaseId">Sandbox: id del test case que debe responder (optional)</param>
         /// <param name="origin">Identificador libre del origen de la petición (optional)</param>
+        /// <param name="urlCallback">URL https a la que se avisa el resultado de la ejecución cuando termina (optional)</param>
+        /// <param name="xApiKeyCallback">Viaja tal cual en la cabecera x-api-key del aviso a urlCallback (optional)</param>
+        /// <param name="secretCallback">De 32 a 256 caracteres. Con él, el aviso a urlCallback llega firmado en X-Kiban-Signature como sha256&#x3D; seguido del HMAC-SHA256 en hexadecimal de X-Kiban-Timestamp, un punto y el cuerpo tal como llegó, con este secreto como llave. Descarta los avisos cuyo X-Kiban-Timestamp tenga más de 5 minutos. Sin secreto, el aviso llega sin firma (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IExecuteServiceApiResponse"/>?&gt;</returns>
-        Task<IExecuteServiceApiResponse?> ExecuteServiceOrDefaultAsync(string service, string subservice, Object body, Option<bool> sandbox = default, Option<string> testCase = default, Option<string> testCaseId = default, Option<string> origin = default, System.Threading.CancellationToken cancellationToken = default);
+        Task<IExecuteServiceApiResponse?> ExecuteServiceOrDefaultAsync(string service, string subservice, Object body, Option<bool> sandbox = default, Option<string> testCase = default, Option<string> testCaseId = default, Option<string> origin = default, Option<string> urlCallback = default, Option<string> xApiKeyCallback = default, Option<string> secretCallback = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Detalle de una ejecución
@@ -520,7 +526,7 @@ namespace Kiban.Link.Api
             ApiKeyProvider = apiKeyProvider;
         }
 
-        partial void FormatExecuteService(ref string service, ref string subservice, ref Object body, ref Option<bool> sandbox, ref Option<string> testCase, ref Option<string> testCaseId, ref Option<string> origin);
+        partial void FormatExecuteService(ref string service, ref string subservice, ref Object body, ref Option<bool> sandbox, ref Option<string> testCase, ref Option<string> testCaseId, ref Option<string> origin, ref Option<string> urlCallback, ref Option<string> xApiKeyCallback, ref Option<string> secretCallback);
 
         /// <summary>
         /// Validates the request parameters
@@ -531,8 +537,11 @@ namespace Kiban.Link.Api
         /// <param name="testCase"></param>
         /// <param name="testCaseId"></param>
         /// <param name="origin"></param>
+        /// <param name="urlCallback"></param>
+        /// <param name="xApiKeyCallback"></param>
+        /// <param name="secretCallback"></param>
         /// <returns></returns>
-        private void ValidateExecuteService(string service, string subservice, Object body, Option<string> testCase, Option<string> testCaseId, Option<string> origin)
+        private void ValidateExecuteService(string service, string subservice, Object body, Option<string> testCase, Option<string> testCaseId, Option<string> origin, Option<string> urlCallback, Option<string> xApiKeyCallback, Option<string> secretCallback)
         {
             if (service == null)
                 throw new ArgumentNullException(nameof(service));
@@ -551,6 +560,15 @@ namespace Kiban.Link.Api
 
             if (origin.IsSet && origin.Value == null)
                 throw new ArgumentNullException(nameof(origin));
+
+            if (urlCallback.IsSet && urlCallback.Value == null)
+                throw new ArgumentNullException(nameof(urlCallback));
+
+            if (xApiKeyCallback.IsSet && xApiKeyCallback.Value == null)
+                throw new ArgumentNullException(nameof(xApiKeyCallback));
+
+            if (secretCallback.IsSet && secretCallback.Value == null)
+                throw new ArgumentNullException(nameof(secretCallback));
         }
 
         /// <summary>
@@ -564,10 +582,13 @@ namespace Kiban.Link.Api
         /// <param name="testCase"></param>
         /// <param name="testCaseId"></param>
         /// <param name="origin"></param>
-        private void AfterExecuteServiceDefaultImplementation(IExecuteServiceApiResponse apiResponseLocalVar, string service, string subservice, Object body, Option<bool> sandbox, Option<string> testCase, Option<string> testCaseId, Option<string> origin)
+        /// <param name="urlCallback"></param>
+        /// <param name="xApiKeyCallback"></param>
+        /// <param name="secretCallback"></param>
+        private void AfterExecuteServiceDefaultImplementation(IExecuteServiceApiResponse apiResponseLocalVar, string service, string subservice, Object body, Option<bool> sandbox, Option<string> testCase, Option<string> testCaseId, Option<string> origin, Option<string> urlCallback, Option<string> xApiKeyCallback, Option<string> secretCallback)
         {
             bool suppressDefaultLog = false;
-            AfterExecuteService(ref suppressDefaultLog, apiResponseLocalVar, service, subservice, body, sandbox, testCase, testCaseId, origin);
+            AfterExecuteService(ref suppressDefaultLog, apiResponseLocalVar, service, subservice, body, sandbox, testCase, testCaseId, origin, urlCallback, xApiKeyCallback, secretCallback);
             if (!suppressDefaultLog)
                 Logger.LogInformation(RestLogEvents.ApiRequestCompleted, "{0,-9} | {1} | {2}", (apiResponseLocalVar.DownloadedAt - apiResponseLocalVar.RequestedAt).TotalSeconds, apiResponseLocalVar.StatusCode, apiResponseLocalVar.Path);
         }
@@ -584,7 +605,10 @@ namespace Kiban.Link.Api
         /// <param name="testCase"></param>
         /// <param name="testCaseId"></param>
         /// <param name="origin"></param>
-        partial void AfterExecuteService(ref bool suppressDefaultLog, IExecuteServiceApiResponse apiResponseLocalVar, string service, string subservice, Object body, Option<bool> sandbox, Option<string> testCase, Option<string> testCaseId, Option<string> origin);
+        /// <param name="urlCallback"></param>
+        /// <param name="xApiKeyCallback"></param>
+        /// <param name="secretCallback"></param>
+        partial void AfterExecuteService(ref bool suppressDefaultLog, IExecuteServiceApiResponse apiResponseLocalVar, string service, string subservice, Object body, Option<bool> sandbox, Option<string> testCase, Option<string> testCaseId, Option<string> origin, Option<string> urlCallback, Option<string> xApiKeyCallback, Option<string> secretCallback);
 
         /// <summary>
         /// Logs exceptions that occur while retrieving the server response
@@ -599,10 +623,13 @@ namespace Kiban.Link.Api
         /// <param name="testCase"></param>
         /// <param name="testCaseId"></param>
         /// <param name="origin"></param>
-        private void OnErrorExecuteServiceDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string service, string subservice, Object body, Option<bool> sandbox, Option<string> testCase, Option<string> testCaseId, Option<string> origin)
+        /// <param name="urlCallback"></param>
+        /// <param name="xApiKeyCallback"></param>
+        /// <param name="secretCallback"></param>
+        private void OnErrorExecuteServiceDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string service, string subservice, Object body, Option<bool> sandbox, Option<string> testCase, Option<string> testCaseId, Option<string> origin, Option<string> urlCallback, Option<string> xApiKeyCallback, Option<string> secretCallback)
         {
             bool suppressDefaultLogLocalVar = false;
-            OnErrorExecuteService(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, service, subservice, body, sandbox, testCase, testCaseId, origin);
+            OnErrorExecuteService(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, service, subservice, body, sandbox, testCase, testCaseId, origin, urlCallback, xApiKeyCallback, secretCallback);
             if (!suppressDefaultLogLocalVar)
                 Logger.LogError(RestLogEvents.ApiRequestFailed, exceptionLocalVar, "An error occurred while sending the request to the server.");
         }
@@ -621,7 +648,10 @@ namespace Kiban.Link.Api
         /// <param name="testCase"></param>
         /// <param name="testCaseId"></param>
         /// <param name="origin"></param>
-        partial void OnErrorExecuteService(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string service, string subservice, Object body, Option<bool> sandbox, Option<string> testCase, Option<string> testCaseId, Option<string> origin);
+        /// <param name="urlCallback"></param>
+        /// <param name="xApiKeyCallback"></param>
+        /// <param name="secretCallback"></param>
+        partial void OnErrorExecuteService(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string service, string subservice, Object body, Option<bool> sandbox, Option<string> testCase, Option<string> testCaseId, Option<string> origin, Option<string> urlCallback, Option<string> xApiKeyCallback, Option<string> secretCallback);
 
         /// <summary>
         /// Ejecutar un servicio de link Ejecuta un servicio del catálogo de link (p. ej. curp/validate, sat/rfc_validate_pf, imss/nss). El servicio y la operación van en la ruta; el body depende de cada servicio. Responde el detalle de la ejecución, también cuando el proveedor falla (408/503/406 traen el detalle con su error). Los subservicios de auditoría responden un CSV.
@@ -633,13 +663,16 @@ namespace Kiban.Link.Api
         /// <param name="testCase">Sandbox: nombre del test case que debe responder (optional)</param>
         /// <param name="testCaseId">Sandbox: id del test case que debe responder (optional)</param>
         /// <param name="origin">Identificador libre del origen de la petición (optional)</param>
+        /// <param name="urlCallback">URL https a la que se avisa el resultado de la ejecución cuando termina (optional)</param>
+        /// <param name="xApiKeyCallback">Viaja tal cual en la cabecera x-api-key del aviso a urlCallback (optional)</param>
+        /// <param name="secretCallback">De 32 a 256 caracteres. Con él, el aviso a urlCallback llega firmado en X-Kiban-Signature como sha256&#x3D; seguido del HMAC-SHA256 en hexadecimal de X-Kiban-Timestamp, un punto y el cuerpo tal como llegó, con este secreto como llave. Descarta los avisos cuyo X-Kiban-Timestamp tenga más de 5 minutos. Sin secreto, el aviso llega sin firma (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IExecuteServiceApiResponse"/>&gt;</returns>
-        public async Task<IExecuteServiceApiResponse?> ExecuteServiceOrDefaultAsync(string service, string subservice, Object body, Option<bool> sandbox = default, Option<string> testCase = default, Option<string> testCaseId = default, Option<string> origin = default, System.Threading.CancellationToken cancellationToken = default)
+        public async Task<IExecuteServiceApiResponse?> ExecuteServiceOrDefaultAsync(string service, string subservice, Object body, Option<bool> sandbox = default, Option<string> testCase = default, Option<string> testCaseId = default, Option<string> origin = default, Option<string> urlCallback = default, Option<string> xApiKeyCallback = default, Option<string> secretCallback = default, System.Threading.CancellationToken cancellationToken = default)
         {
             try
             {
-                return await ExecuteServiceAsync(service, subservice, body, sandbox, testCase, testCaseId, origin, cancellationToken).ConfigureAwait(false);
+                return await ExecuteServiceAsync(service, subservice, body, sandbox, testCase, testCaseId, origin, urlCallback, xApiKeyCallback, secretCallback, cancellationToken).ConfigureAwait(false);
             }
             catch (Exception)
             {
@@ -658,17 +691,20 @@ namespace Kiban.Link.Api
         /// <param name="testCase">Sandbox: nombre del test case que debe responder (optional)</param>
         /// <param name="testCaseId">Sandbox: id del test case que debe responder (optional)</param>
         /// <param name="origin">Identificador libre del origen de la petición (optional)</param>
+        /// <param name="urlCallback">URL https a la que se avisa el resultado de la ejecución cuando termina (optional)</param>
+        /// <param name="xApiKeyCallback">Viaja tal cual en la cabecera x-api-key del aviso a urlCallback (optional)</param>
+        /// <param name="secretCallback">De 32 a 256 caracteres. Con él, el aviso a urlCallback llega firmado en X-Kiban-Signature como sha256&#x3D; seguido del HMAC-SHA256 en hexadecimal de X-Kiban-Timestamp, un punto y el cuerpo tal como llegó, con este secreto como llave. Descarta los avisos cuyo X-Kiban-Timestamp tenga más de 5 minutos. Sin secreto, el aviso llega sin firma (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IExecuteServiceApiResponse"/>&gt;</returns>
-        public async Task<IExecuteServiceApiResponse> ExecuteServiceAsync(string service, string subservice, Object body, Option<bool> sandbox = default, Option<string> testCase = default, Option<string> testCaseId = default, Option<string> origin = default, System.Threading.CancellationToken cancellationToken = default)
+        public async Task<IExecuteServiceApiResponse> ExecuteServiceAsync(string service, string subservice, Object body, Option<bool> sandbox = default, Option<string> testCase = default, Option<string> testCaseId = default, Option<string> origin = default, Option<string> urlCallback = default, Option<string> xApiKeyCallback = default, Option<string> secretCallback = default, System.Threading.CancellationToken cancellationToken = default)
         {
             UriBuilder uriBuilderLocalVar = new UriBuilder();
 
             try
             {
-                ValidateExecuteService(service, subservice, body, testCase, testCaseId, origin);
+                ValidateExecuteService(service, subservice, body, testCase, testCaseId, origin, urlCallback, xApiKeyCallback, secretCallback);
 
-                FormatExecuteService(ref service, ref subservice, ref body, ref sandbox, ref testCase, ref testCaseId, ref origin);
+                FormatExecuteService(ref service, ref subservice, ref body, ref sandbox, ref testCase, ref testCaseId, ref origin, ref urlCallback, ref xApiKeyCallback, ref secretCallback);
 
                 using (HttpRequestMessage httpRequestMessageLocalVar = new HttpRequestMessage())
                 {
@@ -708,6 +744,45 @@ namespace Kiban.Link.Api
                       else
                       {
                           httpRequestMessageLocalVar.Headers.Add("origin", ClientUtils.ParameterToString(origin.Value));
+                      }
+                    }
+
+                    if (urlCallback.IsSet)
+                    {
+                      // Set client side default value of Header Param "urlCallback".                    
+                      if (ClientUtils.IsContentHeader("urlCallback"))
+                      {
+                          httpRequestMessageLocalVar.Content?.Headers.Add("urlCallback", ClientUtils.ParameterToString(urlCallback.Value));
+                      }
+                      else
+                      {
+                          httpRequestMessageLocalVar.Headers.Add("urlCallback", ClientUtils.ParameterToString(urlCallback.Value));
+                      }
+                    }
+
+                    if (xApiKeyCallback.IsSet)
+                    {
+                      // Set client side default value of Header Param "xApiKeyCallback".                    
+                      if (ClientUtils.IsContentHeader("xApiKeyCallback"))
+                      {
+                          httpRequestMessageLocalVar.Content?.Headers.Add("xApiKeyCallback", ClientUtils.ParameterToString(xApiKeyCallback.Value));
+                      }
+                      else
+                      {
+                          httpRequestMessageLocalVar.Headers.Add("xApiKeyCallback", ClientUtils.ParameterToString(xApiKeyCallback.Value));
+                      }
+                    }
+
+                    if (secretCallback.IsSet)
+                    {
+                      // Set client side default value of Header Param "secretCallback".                    
+                      if (ClientUtils.IsContentHeader("secretCallback"))
+                      {
+                          httpRequestMessageLocalVar.Content?.Headers.Add("secretCallback", ClientUtils.ParameterToString(secretCallback.Value));
+                      }
+                      else
+                      {
+                          httpRequestMessageLocalVar.Headers.Add("secretCallback", ClientUtils.ParameterToString(secretCallback.Value));
                       }
                     }
 
@@ -753,7 +828,7 @@ namespace Kiban.Link.Api
                             }
                         }
 
-                        AfterExecuteServiceDefaultImplementation(apiResponseLocalVar, service, subservice, body, sandbox, testCase, testCaseId, origin);
+                        AfterExecuteServiceDefaultImplementation(apiResponseLocalVar, service, subservice, body, sandbox, testCase, testCaseId, origin, urlCallback, xApiKeyCallback, secretCallback);
 
                         Events.ExecuteOnExecuteService(apiResponseLocalVar);
 
@@ -767,7 +842,7 @@ namespace Kiban.Link.Api
             }
             catch(Exception e)
             {
-                OnErrorExecuteServiceDefaultImplementation(e, "/api/v3/{service}/{subservice}", uriBuilderLocalVar.Path, service, subservice, body, sandbox, testCase, testCaseId, origin);
+                OnErrorExecuteServiceDefaultImplementation(e, "/api/v3/{service}/{subservice}", uriBuilderLocalVar.Path, service, subservice, body, sandbox, testCase, testCaseId, origin, urlCallback, xApiKeyCallback, secretCallback);
                 Events.ExecuteOnErrorExecuteService(e);
                 throw;
             }

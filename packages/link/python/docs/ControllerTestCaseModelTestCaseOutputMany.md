@@ -6,11 +6,15 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **created_at** | **str** |  | [optional] 
+**default** | **bool** | Default marca el caso que sandbox responde cuando no se indica testCaseId. | [optional] 
+**http_code** | **int** | HttpCode es el código HTTP con el que sandbox responde este caso (200: la consulta sale bien). | [optional] 
 **id** | **str** |  | [optional] 
+**matchers** | [**List[DomainTestCaseModelTestCaseMatcher]**](DomainTestCaseModelTestCaseMatcher.md) | Matchers son los datos de la consulta con los que el caso responde sin mandar su id. | [optional] 
 **modified_at** | **str** |  | [optional] 
 **name** | **str** |  | [optional] 
 **origin** | **str** |  | [optional] 
 **service** | **str** |  | [optional] 
+**status** | **str** | Status es el status de la respuesta de sandbox con este caso; vacío equivale a SUCCESS. | [optional] 
 **sub_service** | **str** |  | [optional] 
 
 ## Example
