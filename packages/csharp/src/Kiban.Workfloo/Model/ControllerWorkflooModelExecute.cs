@@ -35,15 +35,17 @@ namespace Kiban.Workfloo.Model
         /// Initializes a new instance of the <see cref="ControllerWorkflooModelExecute" /> class.
         /// </summary>
         /// <param name="idWorkflooDefinition">idWorkflooDefinition</param>
-        /// <param name="callbackUrl">callbackUrl</param>
-        /// <param name="callbackXApiKey">callbackXApiKey</param>
+        /// <param name="callbackSecret">Opcional, de 32 a 256 caracteres. Con él, cada aviso al callbackUrl llega firmado en la cabecera X-Kiban-Signature: \&quot;sha256&#x3D;\&quot; seguido del HMAC-SHA256 en hexadecimal de X-Kiban-Timestamp, un punto y el cuerpo tal como llegó, con este secreto como llave. Descarta los avisos cuyo X-Kiban-Timestamp tenga más de 5 minutos. Sin secreto, el aviso llega sin firma.</param>
+        /// <param name="callbackUrl">URL https a la que se avisa cada cambio de estado de la ejecución, con el mismo cuerpo que regresa GET /api/v1/workfloo/status/{id}.</param>
+        /// <param name="callbackXApiKey">Opcional. Viaja tal cual en la cabecera x-api-key de cada aviso al callbackUrl.</param>
         /// <param name="document">document</param>
         /// <param name="form">form</param>
         /// <param name="scenarioId">scenarioId</param>
         [JsonConstructor]
-        public ControllerWorkflooModelExecute(string idWorkflooDefinition, Option<string?> callbackUrl = default, Option<string?> callbackXApiKey = default, Option<Dictionary<string, Object>?> document = default, Option<Dictionary<string, Object>?> form = default, Option<string?> scenarioId = default)
+        public ControllerWorkflooModelExecute(string idWorkflooDefinition, Option<string?> callbackSecret = default, Option<string?> callbackUrl = default, Option<string?> callbackXApiKey = default, Option<Dictionary<string, Object>?> document = default, Option<Dictionary<string, Object>?> form = default, Option<string?> scenarioId = default)
         {
             IdWorkflooDefinition = idWorkflooDefinition;
+            CallbackSecretOption = callbackSecret;
             CallbackUrlOption = callbackUrl;
             CallbackXApiKeyOption = callbackXApiKey;
             DocumentOption = document;
@@ -61,6 +63,20 @@ namespace Kiban.Workfloo.Model
         public string IdWorkflooDefinition { get; set; }
 
         /// <summary>
+        /// Used to track the state of CallbackSecret
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<string?> CallbackSecretOption { get; private set; }
+
+        /// <summary>
+        /// Opcional, de 32 a 256 caracteres. Con él, cada aviso al callbackUrl llega firmado en la cabecera X-Kiban-Signature: \&quot;sha256&#x3D;\&quot; seguido del HMAC-SHA256 en hexadecimal de X-Kiban-Timestamp, un punto y el cuerpo tal como llegó, con este secreto como llave. Descarta los avisos cuyo X-Kiban-Timestamp tenga más de 5 minutos. Sin secreto, el aviso llega sin firma.
+        /// </summary>
+        /// <value>Opcional, de 32 a 256 caracteres. Con él, cada aviso al callbackUrl llega firmado en la cabecera X-Kiban-Signature: \&quot;sha256&#x3D;\&quot; seguido del HMAC-SHA256 en hexadecimal de X-Kiban-Timestamp, un punto y el cuerpo tal como llegó, con este secreto como llave. Descarta los avisos cuyo X-Kiban-Timestamp tenga más de 5 minutos. Sin secreto, el aviso llega sin firma.</value>
+        [JsonPropertyName("callbackSecret")]
+        public string? CallbackSecret { get { return this.CallbackSecretOption.Value; } set { this.CallbackSecretOption = new(value); } }
+
+        /// <summary>
         /// Used to track the state of CallbackUrl
         /// </summary>
         [JsonIgnore]
@@ -68,8 +84,9 @@ namespace Kiban.Workfloo.Model
         public Option<string?> CallbackUrlOption { get; private set; }
 
         /// <summary>
-        /// Gets or Sets CallbackUrl
+        /// URL https a la que se avisa cada cambio de estado de la ejecución, con el mismo cuerpo que regresa GET /api/v1/workfloo/status/{id}.
         /// </summary>
+        /// <value>URL https a la que se avisa cada cambio de estado de la ejecución, con el mismo cuerpo que regresa GET /api/v1/workfloo/status/{id}.</value>
         [JsonPropertyName("callbackUrl")]
         public string? CallbackUrl { get { return this.CallbackUrlOption.Value; } set { this.CallbackUrlOption = new(value); } }
 
@@ -81,8 +98,9 @@ namespace Kiban.Workfloo.Model
         public Option<string?> CallbackXApiKeyOption { get; private set; }
 
         /// <summary>
-        /// Gets or Sets CallbackXApiKey
+        /// Opcional. Viaja tal cual en la cabecera x-api-key de cada aviso al callbackUrl.
         /// </summary>
+        /// <value>Opcional. Viaja tal cual en la cabecera x-api-key de cada aviso al callbackUrl.</value>
         [JsonPropertyName("callbackXApiKey")]
         public string? CallbackXApiKey { get { return this.CallbackXApiKeyOption.Value; } set { this.CallbackXApiKeyOption = new(value); } }
 
@@ -134,6 +152,7 @@ namespace Kiban.Workfloo.Model
             StringBuilder sb = new StringBuilder();
             sb.Append("class ControllerWorkflooModelExecute {\n");
             sb.Append("  IdWorkflooDefinition: ").Append(IdWorkflooDefinition).Append("\n");
+            sb.Append("  CallbackSecret: ").Append(CallbackSecret).Append("\n");
             sb.Append("  CallbackUrl: ").Append(CallbackUrl).Append("\n");
             sb.Append("  CallbackXApiKey: ").Append(CallbackXApiKey).Append("\n");
             sb.Append("  Document: ").Append(Document).Append("\n");
@@ -150,6 +169,18 @@ namespace Kiban.Workfloo.Model
         /// <returns>Validation Result</returns>
         IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
+            // CallbackSecret (string) maxLength
+            if (this.CallbackSecret != null && this.CallbackSecret.Length > 256)
+            {
+                yield return new ValidationResult("Invalid value for CallbackSecret, length must be less than 256.", new [] { "CallbackSecret" });
+            }
+
+            // CallbackSecret (string) minLength
+            if (this.CallbackSecret != null && this.CallbackSecret.Length < 32)
+            {
+                yield return new ValidationResult("Invalid value for CallbackSecret, length must be greater than 32.", new [] { "CallbackSecret" });
+            }
+
             yield break;
         }
     }
@@ -187,6 +218,7 @@ namespace Kiban.Workfloo.Model
             JsonTokenType startingTokenType = utf8JsonReader.TokenType;
 
             Option<string?> idWorkflooDefinition = default;
+            Option<string?> callbackSecret = default;
             Option<string?> callbackUrl = default;
             Option<string?> callbackXApiKey = default;
             Option<Dictionary<string, Object>?> document = default;
@@ -210,6 +242,9 @@ namespace Kiban.Workfloo.Model
                     {
                         case "idWorkflooDefinition":
                             idWorkflooDefinition = new Option<string?>(utf8JsonReader.GetString()!);
+                            break;
+                        case "callbackSecret":
+                            callbackSecret = new Option<string?>(utf8JsonReader.GetString()!);
                             break;
                         case "callbackUrl":
                             callbackUrl = new Option<string?>(utf8JsonReader.GetString()!);
@@ -238,6 +273,9 @@ namespace Kiban.Workfloo.Model
             if (idWorkflooDefinition.IsSet && idWorkflooDefinition.Value == null)
                 throw new ArgumentNullException(nameof(idWorkflooDefinition), "Property is not nullable for class ControllerWorkflooModelExecute.");
 
+            if (callbackSecret.IsSet && callbackSecret.Value == null)
+                throw new ArgumentNullException(nameof(callbackSecret), "Property is not nullable for class ControllerWorkflooModelExecute.");
+
             if (callbackUrl.IsSet && callbackUrl.Value == null)
                 throw new ArgumentNullException(nameof(callbackUrl), "Property is not nullable for class ControllerWorkflooModelExecute.");
 
@@ -247,7 +285,7 @@ namespace Kiban.Workfloo.Model
             if (scenarioId.IsSet && scenarioId.Value == null)
                 throw new ArgumentNullException(nameof(scenarioId), "Property is not nullable for class ControllerWorkflooModelExecute.");
 
-            return new ControllerWorkflooModelExecute(idWorkflooDefinition.Value!, callbackUrl, callbackXApiKey, document, form, scenarioId);
+            return new ControllerWorkflooModelExecute(idWorkflooDefinition.Value!, callbackSecret, callbackUrl, callbackXApiKey, document, form, scenarioId);
         }
 
         /// <summary>
@@ -277,6 +315,9 @@ namespace Kiban.Workfloo.Model
             if (controllerWorkflooModelExecute.IdWorkflooDefinition == null)
                 throw new ArgumentNullException(nameof(controllerWorkflooModelExecute.IdWorkflooDefinition), "Property is required for class ControllerWorkflooModelExecute.");
 
+            if (controllerWorkflooModelExecute.CallbackSecretOption.IsSet && controllerWorkflooModelExecute.CallbackSecret == null)
+                throw new ArgumentNullException(nameof(controllerWorkflooModelExecute.CallbackSecret), "Property is required for class ControllerWorkflooModelExecute.");
+
             if (controllerWorkflooModelExecute.CallbackUrlOption.IsSet && controllerWorkflooModelExecute.CallbackUrl == null)
                 throw new ArgumentNullException(nameof(controllerWorkflooModelExecute.CallbackUrl), "Property is required for class ControllerWorkflooModelExecute.");
 
@@ -287,6 +328,9 @@ namespace Kiban.Workfloo.Model
                 throw new ArgumentNullException(nameof(controllerWorkflooModelExecute.ScenarioId), "Property is required for class ControllerWorkflooModelExecute.");
 
             writer.WriteString("idWorkflooDefinition", controllerWorkflooModelExecute.IdWorkflooDefinition);
+
+            if (controllerWorkflooModelExecute.CallbackSecretOption.IsSet)
+                writer.WriteString("callbackSecret", controllerWorkflooModelExecute.CallbackSecret);
 
             if (controllerWorkflooModelExecute.CallbackUrlOption.IsSet)
                 writer.WriteString("callbackUrl", controllerWorkflooModelExecute.CallbackUrl);

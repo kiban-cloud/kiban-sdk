@@ -53,6 +53,11 @@ import com.kiban.workfloo.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.24.0")
 public class ControllerWorkflooModelExecute {
+  public static final String SERIALIZED_NAME_CALLBACK_SECRET = "callbackSecret";
+  @SerializedName(SERIALIZED_NAME_CALLBACK_SECRET)
+  @javax.annotation.Nullable
+  private String callbackSecret;
+
   public static final String SERIALIZED_NAME_CALLBACK_URL = "callbackUrl";
   @SerializedName(SERIALIZED_NAME_CALLBACK_URL)
   @javax.annotation.Nullable
@@ -86,13 +91,32 @@ public class ControllerWorkflooModelExecute {
   public ControllerWorkflooModelExecute() {
   }
 
+  public ControllerWorkflooModelExecute callbackSecret(@javax.annotation.Nullable String callbackSecret) {
+    this.callbackSecret = callbackSecret;
+    return this;
+  }
+
+  /**
+   * Opcional, de 32 a 256 caracteres. Con él, cada aviso al callbackUrl llega firmado en la cabecera X-Kiban-Signature: \&quot;sha256&#x3D;\&quot; seguido del HMAC-SHA256 en hexadecimal de X-Kiban-Timestamp, un punto y el cuerpo tal como llegó, con este secreto como llave. Descarta los avisos cuyo X-Kiban-Timestamp tenga más de 5 minutos. Sin secreto, el aviso llega sin firma.
+   * @return callbackSecret
+   */
+  @javax.annotation.Nullable
+  public String getCallbackSecret() {
+    return callbackSecret;
+  }
+
+  public void setCallbackSecret(@javax.annotation.Nullable String callbackSecret) {
+    this.callbackSecret = callbackSecret;
+  }
+
+
   public ControllerWorkflooModelExecute callbackUrl(@javax.annotation.Nullable String callbackUrl) {
     this.callbackUrl = callbackUrl;
     return this;
   }
 
   /**
-   * Get callbackUrl
+   * URL https a la que se avisa cada cambio de estado de la ejecución, con el mismo cuerpo que regresa GET /api/v1/workfloo/status/{id}.
    * @return callbackUrl
    */
   @javax.annotation.Nullable
@@ -111,7 +135,7 @@ public class ControllerWorkflooModelExecute {
   }
 
   /**
-   * Get callbackXApiKey
+   * Opcional. Viaja tal cual en la cabecera x-api-key de cada aviso al callbackUrl.
    * @return callbackXApiKey
    */
   @javax.annotation.Nullable
@@ -226,7 +250,8 @@ public class ControllerWorkflooModelExecute {
       return false;
     }
     ControllerWorkflooModelExecute controllerWorkflooModelExecute = (ControllerWorkflooModelExecute) o;
-    return Objects.equals(this.callbackUrl, controllerWorkflooModelExecute.callbackUrl) &&
+    return Objects.equals(this.callbackSecret, controllerWorkflooModelExecute.callbackSecret) &&
+        Objects.equals(this.callbackUrl, controllerWorkflooModelExecute.callbackUrl) &&
         Objects.equals(this.callbackXApiKey, controllerWorkflooModelExecute.callbackXApiKey) &&
         Objects.equals(this.document, controllerWorkflooModelExecute.document) &&
         Objects.equals(this.form, controllerWorkflooModelExecute.form) &&
@@ -240,7 +265,7 @@ public class ControllerWorkflooModelExecute {
 
   @Override
   public int hashCode() {
-    return Objects.hash(callbackUrl, callbackXApiKey, document, form, idWorkflooDefinition, scenarioId);
+    return Objects.hash(callbackSecret, callbackUrl, callbackXApiKey, document, form, idWorkflooDefinition, scenarioId);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -254,6 +279,7 @@ public class ControllerWorkflooModelExecute {
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class ControllerWorkflooModelExecute {\n");
+    sb.append("    callbackSecret: ").append(toIndentedString(callbackSecret)).append("\n");
     sb.append("    callbackUrl: ").append(toIndentedString(callbackUrl)).append("\n");
     sb.append("    callbackXApiKey: ").append(toIndentedString(callbackXApiKey)).append("\n");
     sb.append("    document: ").append(toIndentedString(document)).append("\n");
@@ -278,7 +304,7 @@ public class ControllerWorkflooModelExecute {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("callbackUrl", "callbackXApiKey", "document", "form", "idWorkflooDefinition", "scenarioId"));
+    openapiFields = new HashSet<String>(Arrays.asList("callbackSecret", "callbackUrl", "callbackXApiKey", "document", "form", "idWorkflooDefinition", "scenarioId"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("idWorkflooDefinition"));
@@ -312,6 +338,9 @@ public class ControllerWorkflooModelExecute {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if ((jsonObj.get("callbackSecret") != null && !jsonObj.get("callbackSecret").isJsonNull()) && !jsonObj.get("callbackSecret").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `callbackSecret` to be a primitive type in the JSON string but got `%s`", jsonObj.get("callbackSecret").toString()));
+      }
       if ((jsonObj.get("callbackUrl") != null && !jsonObj.get("callbackUrl").isJsonNull()) && !jsonObj.get("callbackUrl").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `callbackUrl` to be a primitive type in the JSON string but got `%s`", jsonObj.get("callbackUrl").toString()));
       }
