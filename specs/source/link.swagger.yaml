@@ -172,6 +172,12 @@ definitions:
         type: integer
       id:
         type: string
+      matchers:
+        description: Matchers son los datos de la consulta con los que el caso responde
+          sin mandar su id.
+        items:
+          $ref: '#/definitions/domain_test_case_model.TestCaseMatcher'
+        type: array
       modifiedAt:
         type: string
       name:
@@ -185,6 +191,15 @@ definitions:
           vacío equivale a SUCCESS.
         type: string
       subService:
+        type: string
+    type: object
+  domain_test_case_model.TestCaseMatcher:
+    properties:
+      field:
+        type: string
+      operator:
+        type: string
+      value:
         type: string
     type: object
 host: link.kiban.com
