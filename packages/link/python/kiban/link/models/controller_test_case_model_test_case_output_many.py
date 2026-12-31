@@ -20,6 +20,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from kiban.link.models.domain_test_case_model_test_case_matcher import DomainTestCaseModelTestCaseMatcher
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -32,13 +33,14 @@ class ControllerTestCaseModelTestCaseOutputMany(BaseModel):
     default: Optional[StrictBool] = Field(default=None, description="Default marca el caso que sandbox responde cuando no se indica testCaseId.")
     http_code: Optional[StrictInt] = Field(default=None, description="HttpCode es el código HTTP con el que sandbox responde este caso (200: la consulta sale bien).", alias="httpCode")
     id: Optional[StrictStr] = None
+    matchers: Optional[List[DomainTestCaseModelTestCaseMatcher]] = Field(default=None, description="Matchers son los datos de la consulta con los que el caso responde sin mandar su id.")
     modified_at: Optional[StrictStr] = Field(default=None, alias="modifiedAt")
     name: Optional[StrictStr] = None
     origin: Optional[StrictStr] = None
     service: Optional[StrictStr] = None
     status: Optional[StrictStr] = Field(default=None, description="Status es el status de la respuesta de sandbox con este caso; vacío equivale a SUCCESS.")
     sub_service: Optional[StrictStr] = Field(default=None, alias="subService")
-    __properties: ClassVar[List[str]] = ["createdAt", "default", "httpCode", "id", "modifiedAt", "name", "origin", "service", "status", "subService"]
+    __properties: ClassVar[List[str]] = ["createdAt", "default", "httpCode", "id", "matchers", "modifiedAt", "name", "origin", "service", "status", "subService"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -79,6 +81,18 @@ class ControllerTestCaseModelTestCaseOutputMany(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of each item in matchers (list)
+        _items = []
+        if self.matchers:
+            for _item_matchers in self.matchers:
+                if _item_matchers:
+                    _items.append(_item_matchers.to_dict())
+            _dict['matchers'] = _items
+        # set to None if matchers (nullable) is None
+        # and model_fields_set contains the field
+        if self.matchers is None and "matchers" in self.model_fields_set:
+            _dict['matchers'] = None
+
         return _dict
 
     @classmethod
@@ -95,6 +109,7 @@ class ControllerTestCaseModelTestCaseOutputMany(BaseModel):
             "default": obj.get("default"),
             "httpCode": obj.get("httpCode"),
             "id": obj.get("id"),
+            "matchers": [DomainTestCaseModelTestCaseMatcher.from_dict(_item) for _item in obj["matchers"]] if obj.get("matchers") is not None else None,
             "modifiedAt": obj.get("modifiedAt"),
             "name": obj.get("name"),
             "origin": obj.get("origin"),

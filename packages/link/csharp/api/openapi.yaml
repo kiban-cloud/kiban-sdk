@@ -1059,6 +1059,13 @@ components:
         default: true
         httpCode: 0
         id: id
+        matchers:
+        - field: field
+          operator: operator
+          value: value
+        - field: field
+          operator: operator
+          value: value
         modifiedAt: modifiedAt
         name: name
         origin: origin
@@ -1078,6 +1085,13 @@ components:
           type: integer
         id:
           type: string
+        matchers:
+          description: Matchers son los datos de la consulta con los que el caso responde
+            sin mandar su id.
+          items:
+            $ref: "#/components/schemas/domain_test_case_model.TestCaseMatcher"
+          nullable: true
+          type: array
         modifiedAt:
           type: string
         name:
@@ -1091,6 +1105,19 @@ components:
             vacío equivale a SUCCESS.
           type: string
         subService:
+          type: string
+      type: object
+    domain_test_case_model.TestCaseMatcher:
+      example:
+        field: field
+        operator: operator
+        value: value
+      properties:
+        field:
+          type: string
+        operator:
+          type: string
+        value:
           type: string
       type: object
   securitySchemes:

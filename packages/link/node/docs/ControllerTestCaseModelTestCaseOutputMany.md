@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **_default** | **boolean** | Default marca el caso que sandbox responde cuando no se indica testCaseId. | [optional] [default to undefined]
 **httpCode** | **number** | HttpCode es el código HTTP con el que sandbox responde este caso (200: la consulta sale bien). | [optional] [default to undefined]
 **id** | **string** |  | [optional] [default to undefined]
+**matchers** | [**Array&lt;DomainTestCaseModelTestCaseMatcher&gt;**](DomainTestCaseModelTestCaseMatcher.md) | Matchers son los datos de la consulta con los que el caso responde sin mandar su id. | [optional] [default to undefined]
 **modifiedAt** | **string** |  | [optional] [default to undefined]
 **name** | **string** |  | [optional] [default to undefined]
 **origin** | **string** |  | [optional] [default to undefined]
@@ -26,6 +27,7 @@ const instance: ControllerTestCaseModelTestCaseOutputMany = {
     _default,
     httpCode,
     id,
+    matchers,
     modifiedAt,
     name,
     origin,

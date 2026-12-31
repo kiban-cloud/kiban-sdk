@@ -750,6 +750,12 @@ components:
           type: integer
         id:
           type: string
+        matchers:
+          description: Matchers son los datos de la consulta con los que el caso responde sin mandar su id.
+          items:
+            $ref: '#/components/schemas/domain_test_case_model.TestCaseMatcher'
+          type: array
+          nullable: true
         modifiedAt:
           type: string
         name:
@@ -762,5 +768,14 @@ components:
           description: Status es el status de la respuesta de sandbox con este caso; vacío equivale a SUCCESS.
           type: string
         subService:
+          type: string
+      type: object
+    domain_test_case_model.TestCaseMatcher:
+      properties:
+        field:
+          type: string
+        operator:
+          type: string
+        value:
           type: string
       type: object

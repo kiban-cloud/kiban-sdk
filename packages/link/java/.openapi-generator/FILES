@@ -17,6 +17,7 @@ docs/ControllerMicroserviceModelValidationErrorDto.md
 docs/ControllerMicroserviceModelVaultNameDto.md
 docs/ControllerMicroserviceModelVaultValidationDto.md
 docs/ControllerTestCaseModelTestCaseOutputMany.md
+docs/DomainTestCaseModelTestCaseMatcher.md
 docs/LinkApi.md
 docs/VaultApi.md
 git_push.sh
@@ -60,3 +61,5 @@ src/main/java/com/kiban/link/model/ControllerMicroserviceModelValidationErrorDto
 src/main/java/com/kiban/link/model/ControllerMicroserviceModelVaultNameDto.java
 src/main/java/com/kiban/link/model/ControllerMicroserviceModelVaultValidationDto.java
 src/main/java/com/kiban/link/model/ControllerTestCaseModelTestCaseOutputMany.java
+src/main/java/com/kiban/link/model/DomainTestCaseModelTestCaseMatcher.java
+src/test/java/com/kiban/link/model/DomainTestCaseModelTestCaseMatcherTest.java

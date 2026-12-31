@@ -17,10 +17,12 @@ docs/models/ControllerMicroserviceModelValidationErrorDto.md
 docs/models/ControllerMicroserviceModelVaultNameDto.md
 docs/models/ControllerMicroserviceModelVaultValidationDto.md
 docs/models/ControllerTestCaseModelTestCaseOutputMany.md
+docs/models/DomainTestCaseModelTestCaseMatcher.md
 docs/scripts/git_push.ps1
 docs/scripts/git_push.sh
 src/Kiban.Link.Test/Api/DependencyInjectionTests.cs
 src/Kiban.Link.Test/Kiban.Link.Test.csproj
+src/Kiban.Link.Test/Model/DomainTestCaseModelTestCaseMatcherTests.cs
 src/Kiban.Link.Test/README.md
 src/Kiban.Link/Api/IApi.cs
 src/Kiban.Link/Api/LinkApi.cs
@@ -62,4 +64,5 @@ src/Kiban.Link/Model/ControllerMicroserviceModelValidationErrorDto.cs
 src/Kiban.Link/Model/ControllerMicroserviceModelVaultNameDto.cs
 src/Kiban.Link/Model/ControllerMicroserviceModelVaultValidationDto.cs
 src/Kiban.Link/Model/ControllerTestCaseModelTestCaseOutputMany.cs
+src/Kiban.Link/Model/DomainTestCaseModelTestCaseMatcher.cs
 src/Kiban.Link/README.md

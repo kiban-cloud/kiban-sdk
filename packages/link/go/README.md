@@ -99,6 +99,7 @@ Class | Method | HTTP request | Description
  - [ControllerMicroserviceModelVaultNameDto](docs/ControllerMicroserviceModelVaultNameDto.md)
  - [ControllerMicroserviceModelVaultValidationDto](docs/ControllerMicroserviceModelVaultValidationDto.md)
  - [ControllerTestCaseModelTestCaseOutputMany](docs/ControllerTestCaseModelTestCaseOutputMany.md)
+ - [DomainTestCaseModelTestCaseMatcher](docs/DomainTestCaseModelTestCaseMatcher.md)
 
 
 ## Documentation For Authorization

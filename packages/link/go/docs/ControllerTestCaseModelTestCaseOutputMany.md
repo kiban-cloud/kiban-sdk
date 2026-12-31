@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **Default** | Pointer to **bool** | Default marca el caso que sandbox responde cuando no se indica testCaseId. | [optional] 
 **HttpCode** | Pointer to **int32** | HttpCode es el código HTTP con el que sandbox responde este caso (200: la consulta sale bien). | [optional] 
 **Id** | Pointer to **string** |  | [optional] 
+**Matchers** | Pointer to [**[]DomainTestCaseModelTestCaseMatcher**](DomainTestCaseModelTestCaseMatcher.md) | Matchers son los datos de la consulta con los que el caso responde sin mandar su id. | [optional] 
 **ModifiedAt** | Pointer to **string** |  | [optional] 
 **Name** | Pointer to **string** |  | [optional] 
 **Origin** | Pointer to **string** |  | [optional] 
@@ -134,6 +135,41 @@ SetId sets Id field to given value.
 
 HasId returns a boolean if a field has been set.
 
+### GetMatchers
+
+`func (o *ControllerTestCaseModelTestCaseOutputMany) GetMatchers() []DomainTestCaseModelTestCaseMatcher`
+
+GetMatchers returns the Matchers field if non-nil, zero value otherwise.
+
+### GetMatchersOk
+
+`func (o *ControllerTestCaseModelTestCaseOutputMany) GetMatchersOk() (*[]DomainTestCaseModelTestCaseMatcher, bool)`
+
+GetMatchersOk returns a tuple with the Matchers field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetMatchers
+
+`func (o *ControllerTestCaseModelTestCaseOutputMany) SetMatchers(v []DomainTestCaseModelTestCaseMatcher)`
+
+SetMatchers sets Matchers field to given value.
+
+### HasMatchers
+
+`func (o *ControllerTestCaseModelTestCaseOutputMany) HasMatchers() bool`
+
+HasMatchers returns a boolean if a field has been set.
+
+### SetMatchersNil
+
+`func (o *ControllerTestCaseModelTestCaseOutputMany) SetMatchersNil(b bool)`
+
+ SetMatchersNil sets the value for Matchers to be an explicit nil
+
+### UnsetMatchers
+`func (o *ControllerTestCaseModelTestCaseOutputMany) UnsetMatchers()`
+
+UnsetMatchers ensures that no value is present for Matchers, not even an explicit nil
 ### GetModifiedAt
 
 `func (o *ControllerTestCaseModelTestCaseOutputMany) GetModifiedAt() string`

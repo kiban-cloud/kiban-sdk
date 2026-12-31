@@ -38,6 +38,7 @@ namespace Kiban.Link.Model
         /// <param name="default">Default marca el caso que sandbox responde cuando no se indica testCaseId.</param>
         /// <param name="httpCode">HttpCode es el código HTTP con el que sandbox responde este caso (200: la consulta sale bien).</param>
         /// <param name="id">id</param>
+        /// <param name="matchers">Matchers son los datos de la consulta con los que el caso responde sin mandar su id.</param>
         /// <param name="modifiedAt">modifiedAt</param>
         /// <param name="name">name</param>
         /// <param name="origin">origin</param>
@@ -45,12 +46,13 @@ namespace Kiban.Link.Model
         /// <param name="status">Status es el status de la respuesta de sandbox con este caso; vacío equivale a SUCCESS.</param>
         /// <param name="subService">subService</param>
         [JsonConstructor]
-        public ControllerTestCaseModelTestCaseOutputMany(Option<string?> createdAt = default, Option<bool?> @default = default, Option<int?> httpCode = default, Option<string?> id = default, Option<string?> modifiedAt = default, Option<string?> name = default, Option<string?> origin = default, Option<string?> service = default, Option<string?> status = default, Option<string?> subService = default)
+        public ControllerTestCaseModelTestCaseOutputMany(Option<string?> createdAt = default, Option<bool?> @default = default, Option<int?> httpCode = default, Option<string?> id = default, Option<List<DomainTestCaseModelTestCaseMatcher>?> matchers = default, Option<string?> modifiedAt = default, Option<string?> name = default, Option<string?> origin = default, Option<string?> service = default, Option<string?> status = default, Option<string?> subService = default)
         {
             CreatedAtOption = createdAt;
             DefaultOption = @default;
             HttpCodeOption = httpCode;
             IdOption = id;
+            MatchersOption = matchers;
             ModifiedAtOption = modifiedAt;
             NameOption = name;
             OriginOption = origin;
@@ -115,6 +117,20 @@ namespace Kiban.Link.Model
         /// </summary>
         [JsonPropertyName("id")]
         public string? Id { get { return this.IdOption.Value; } set { this.IdOption = new(value); } }
+
+        /// <summary>
+        /// Used to track the state of Matchers
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<List<DomainTestCaseModelTestCaseMatcher>?> MatchersOption { get; private set; }
+
+        /// <summary>
+        /// Matchers son los datos de la consulta con los que el caso responde sin mandar su id.
+        /// </summary>
+        /// <value>Matchers son los datos de la consulta con los que el caso responde sin mandar su id.</value>
+        [JsonPropertyName("matchers")]
+        public List<DomainTestCaseModelTestCaseMatcher>? Matchers { get { return this.MatchersOption.Value; } set { this.MatchersOption = new(value); } }
 
         /// <summary>
         /// Used to track the state of ModifiedAt
@@ -207,6 +223,7 @@ namespace Kiban.Link.Model
             sb.Append("  Default: ").Append(Default).Append("\n");
             sb.Append("  HttpCode: ").Append(HttpCode).Append("\n");
             sb.Append("  Id: ").Append(Id).Append("\n");
+            sb.Append("  Matchers: ").Append(Matchers).Append("\n");
             sb.Append("  ModifiedAt: ").Append(ModifiedAt).Append("\n");
             sb.Append("  Name: ").Append(Name).Append("\n");
             sb.Append("  Origin: ").Append(Origin).Append("\n");
@@ -264,6 +281,7 @@ namespace Kiban.Link.Model
             Option<bool?> varDefault = default;
             Option<int?> httpCode = default;
             Option<string?> id = default;
+            Option<List<DomainTestCaseModelTestCaseMatcher>?> matchers = default;
             Option<string?> modifiedAt = default;
             Option<string?> name = default;
             Option<string?> origin = default;
@@ -297,6 +315,9 @@ namespace Kiban.Link.Model
                             break;
                         case "id":
                             id = new Option<string?>(utf8JsonReader.GetString()!);
+                            break;
+                        case "matchers":
+                            matchers = new Option<List<DomainTestCaseModelTestCaseMatcher>?>(JsonSerializer.Deserialize<List<DomainTestCaseModelTestCaseMatcher>>(ref utf8JsonReader, jsonSerializerOptions));
                             break;
                         case "modifiedAt":
                             modifiedAt = new Option<string?>(utf8JsonReader.GetString()!);
@@ -352,7 +373,7 @@ namespace Kiban.Link.Model
             if (subService.IsSet && subService.Value == null)
                 throw new ArgumentNullException(nameof(subService), "Property is not nullable for class ControllerTestCaseModelTestCaseOutputMany.");
 
-            return new ControllerTestCaseModelTestCaseOutputMany(createdAt, varDefault, httpCode, id, modifiedAt, name, origin, service, status, subService);
+            return new ControllerTestCaseModelTestCaseOutputMany(createdAt, varDefault, httpCode, id, matchers, modifiedAt, name, origin, service, status, subService);
         }
 
         /// <summary>
@@ -415,6 +436,14 @@ namespace Kiban.Link.Model
             if (controllerTestCaseModelTestCaseOutputMany.IdOption.IsSet)
                 writer.WriteString("id", controllerTestCaseModelTestCaseOutputMany.Id);
 
+            if (controllerTestCaseModelTestCaseOutputMany.MatchersOption.IsSet)
+                if (controllerTestCaseModelTestCaseOutputMany.MatchersOption.Value != null)
+                {
+                    writer.WritePropertyName("matchers");
+                    JsonSerializer.Serialize(writer, controllerTestCaseModelTestCaseOutputMany.Matchers, jsonSerializerOptions);
+                }
+                else
+                    writer.WriteNull("matchers");
             if (controllerTestCaseModelTestCaseOutputMany.ModifiedAtOption.IsSet)
                 writer.WriteString("modifiedAt", controllerTestCaseModelTestCaseOutputMany.ModifiedAt);
 

@@ -122,6 +122,10 @@ export interface ControllerTestCaseModelTestCaseOutputMany {
      */
     'httpCode'?: number;
     'id'?: string;
+    /**
+     * Matchers son los datos de la consulta con los que el caso responde sin mandar su id.
+     */
+    'matchers'?: Array<DomainTestCaseModelTestCaseMatcher> | null;
     'modifiedAt'?: string;
     'name'?: string;
     'origin'?: string;
@@ -131,6 +135,11 @@ export interface ControllerTestCaseModelTestCaseOutputMany {
      */
     'status'?: string;
     'subService'?: string;
+}
+export interface DomainTestCaseModelTestCaseMatcher {
+    'field'?: string;
+    'operator'?: string;
+    'value'?: string;
 }
 
 /**

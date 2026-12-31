@@ -19,8 +19,12 @@ import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
+import com.kiban.link.model.DomainTestCaseModelTestCaseMatcher;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -69,6 +73,11 @@ public class ControllerTestCaseModelTestCaseOutputMany {
   @SerializedName(SERIALIZED_NAME_ID)
   @javax.annotation.Nullable
   private String id;
+
+  public static final String SERIALIZED_NAME_MATCHERS = "matchers";
+  @SerializedName(SERIALIZED_NAME_MATCHERS)
+  @javax.annotation.Nullable
+  private List<DomainTestCaseModelTestCaseMatcher> matchers;
 
   public static final String SERIALIZED_NAME_MODIFIED_AT = "modifiedAt";
   @SerializedName(SERIALIZED_NAME_MODIFIED_AT)
@@ -176,6 +185,33 @@ public class ControllerTestCaseModelTestCaseOutputMany {
 
   public void setId(@javax.annotation.Nullable String id) {
     this.id = id;
+  }
+
+
+  public ControllerTestCaseModelTestCaseOutputMany matchers(@javax.annotation.Nullable List<DomainTestCaseModelTestCaseMatcher> matchers) {
+    this.matchers = matchers;
+    return this;
+  }
+
+  public ControllerTestCaseModelTestCaseOutputMany addMatchersItem(DomainTestCaseModelTestCaseMatcher matchersItem) {
+    if (this.matchers == null) {
+      this.matchers = new ArrayList<>();
+    }
+    this.matchers.add(matchersItem);
+    return this;
+  }
+
+  /**
+   * Matchers son los datos de la consulta con los que el caso responde sin mandar su id.
+   * @return matchers
+   */
+  @javax.annotation.Nullable
+  public List<DomainTestCaseModelTestCaseMatcher> getMatchers() {
+    return matchers;
+  }
+
+  public void setMatchers(@javax.annotation.Nullable List<DomainTestCaseModelTestCaseMatcher> matchers) {
+    this.matchers = matchers;
   }
 
 
@@ -307,6 +343,7 @@ public class ControllerTestCaseModelTestCaseOutputMany {
         Objects.equals(this._default, controllerTestCaseModelTestCaseOutputMany._default) &&
         Objects.equals(this.httpCode, controllerTestCaseModelTestCaseOutputMany.httpCode) &&
         Objects.equals(this.id, controllerTestCaseModelTestCaseOutputMany.id) &&
+        Objects.equals(this.matchers, controllerTestCaseModelTestCaseOutputMany.matchers) &&
         Objects.equals(this.modifiedAt, controllerTestCaseModelTestCaseOutputMany.modifiedAt) &&
         Objects.equals(this.name, controllerTestCaseModelTestCaseOutputMany.name) &&
         Objects.equals(this.origin, controllerTestCaseModelTestCaseOutputMany.origin) &&
@@ -315,9 +352,20 @@ public class ControllerTestCaseModelTestCaseOutputMany {
         Objects.equals(this.subService, controllerTestCaseModelTestCaseOutputMany.subService);
   }
 
+  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
+  }
+
   @Override
   public int hashCode() {
-    return Objects.hash(createdAt, _default, httpCode, id, modifiedAt, name, origin, service, status, subService);
+    return Objects.hash(createdAt, _default, httpCode, id, matchers, modifiedAt, name, origin, service, status, subService);
+  }
+
+  private static <T> int hashCodeNullable(JsonNullable<T> a) {
+    if (a == null) {
+      return 1;
+    }
+    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override
@@ -328,6 +376,7 @@ public class ControllerTestCaseModelTestCaseOutputMany {
     sb.append("    _default: ").append(toIndentedString(_default)).append("\n");
     sb.append("    httpCode: ").append(toIndentedString(httpCode)).append("\n");
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
+    sb.append("    matchers: ").append(toIndentedString(matchers)).append("\n");
     sb.append("    modifiedAt: ").append(toIndentedString(modifiedAt)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    origin: ").append(toIndentedString(origin)).append("\n");
@@ -352,7 +401,7 @@ public class ControllerTestCaseModelTestCaseOutputMany {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("createdAt", "default", "httpCode", "id", "modifiedAt", "name", "origin", "service", "status", "subService"));
+    openapiFields = new HashSet<String>(Arrays.asList("createdAt", "default", "httpCode", "id", "matchers", "modifiedAt", "name", "origin", "service", "status", "subService"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -384,6 +433,20 @@ public class ControllerTestCaseModelTestCaseOutputMany {
       }
       if ((jsonObj.get("id") != null && !jsonObj.get("id").isJsonNull()) && !jsonObj.get("id").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `id` to be a primitive type in the JSON string but got `%s`", jsonObj.get("id").toString()));
+      }
+      if (jsonObj.get("matchers") != null && !jsonObj.get("matchers").isJsonNull()) {
+        JsonArray jsonArraymatchers = jsonObj.getAsJsonArray("matchers");
+        if (jsonArraymatchers != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("matchers").isJsonArray()) {
+            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `matchers` to be an array in the JSON string but got `%s`", jsonObj.get("matchers").toString()));
+          }
+
+          // validate the optional field `matchers` (array)
+          for (int i = 0; i < jsonArraymatchers.size(); i++) {
+            DomainTestCaseModelTestCaseMatcher.validateJsonElement(jsonArraymatchers.get(i));
+          };
+        }
       }
       if ((jsonObj.get("modifiedAt") != null && !jsonObj.get("modifiedAt").isJsonNull()) && !jsonObj.get("modifiedAt").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `modifiedAt` to be a primitive type in the JSON string but got `%s`", jsonObj.get("modifiedAt").toString()));

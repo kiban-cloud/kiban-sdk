@@ -15,6 +15,7 @@ docs/ControllerMicroserviceModelValidationErrorDto.md
 docs/ControllerMicroserviceModelVaultNameDto.md
 docs/ControllerMicroserviceModelVaultValidationDto.md
 docs/ControllerTestCaseModelTestCaseOutputMany.md
+docs/DomainTestCaseModelTestCaseMatcher.md
 docs/LinkApi.md
 docs/VaultApi.md
 git_push.sh
@@ -40,6 +41,7 @@ kiban/link/models/controller_microservice_model_validation_error_dto.py
 kiban/link/models/controller_microservice_model_vault_name_dto.py
 kiban/link/models/controller_microservice_model_vault_validation_dto.py
 kiban/link/models/controller_test_case_model_test_case_output_many.py
+kiban/link/models/domain_test_case_model_test_case_matcher.py
 kiban/link/py.typed
 kiban/link/rest.py
 pyproject.toml
@@ -48,4 +50,5 @@ setup.cfg
 setup.py
 test-requirements.txt
 test/__init__.py
+test/test_domain_test_case_model_test_case_matcher.py
 tox.ini
